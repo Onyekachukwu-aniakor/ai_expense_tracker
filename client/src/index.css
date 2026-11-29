@@ -1,0 +1,144 @@
+@import 'tailwindcss';
+
+/* `dark:` utilities follow the app's theme switch, not only the OS setting. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Theme values from the design export (Pennywise App.dc.html) (Light, Dark, Ocean). Components use the
+   Tailwind colours below (bg-card, text-muted …), which read these variables, so
+   switching data-theme on <html> re-themes the whole app. */
+:root {
+  /* Accent colour: set per workspace in Settings (WorkspaceContext writes --accent). */
+  --accent: #d4f25a;
+}
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #eceef8;
+  --card: #ffffff;
+  --text: #0e0f0c;
+  --text2: #4a4c45;
+  --muted: #6b6d66;
+  --muted2: #8a8c84;
+  --soft: #f1f2f8;
+  --track: #eeeee9;
+  --line: #ecedf3;
+  --line2: #c9cbd9;
+  --seg: #dfe1f0;
+  --ink: #0e0f0c;
+  --inkfg: #d4f25a;
+  --panel: #0e0f0c;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0d0e12;
+  --card: #17191f;
+  --text: #f2f2f0;
+  --text2: #c9cac4;
+  --muted: #9a9ca6;
+  --muted2: #7a7c88;
+  --soft: #20232b;
+  --track: #2a2d36;
+  --line: #252830;
+  --line2: #3a3d48;
+  --seg: #23262e;
+  --ink: #eef0f4;
+  --inkfg: #0e0f0c;
+  --panel: #23262f;
+}
+
+[data-theme='ocean'] {
+  color-scheme: light;
+  --bg: #e2edf5;
+  --card: #ffffff;
+  --text: #0b1b2e;
+  --text2: #34465a;
+  --muted: #566a80;
+  --muted2: #7a8da2;
+  --soft: #edf4f9;
+  --track: #e3ecf3;
+  --line: #e4edf4;
+  --line2: #b9cddd;
+  --seg: #d2e2ee;
+  --ink: #0b1b2e;
+  --inkfg: #d4f25a;
+  --panel: #0b1b2e;
+}
+
+@theme {
+  --font-sans: 'Geist', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+
+  /* Brand colours (same in every theme); the accent ("lime") is themable, see @theme inline */
+  --color-lime-soft: #e6f3a8;
+  --color-olive: #c3d96a;
+  --color-hot: #ff7a59;
+  --color-alarm: #ff5a36;
+  --color-periwinkle: #9aa0ff;
+  --color-gain: #5f8f1f;
+  --color-panel-muted: #a3a59c;
+
+  /* Status tags: [background, text] pairs */
+  --color-ok-bg: #eef8c8;
+  --color-ok-fg: #4d5c12;
+  --color-warn-bg: #fff3d6;
+  --color-warn-fg: #7a4f00;
+  --color-bad-bg: #fff0eb;
+  --color-bad-fg: #c2381a;
+  --color-info-bg: #ecedff;
+  --color-info-fg: #3b3fa8;
+}
+
+@theme inline {
+  --color-lime: var(--accent);
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-text: var(--text);
+  --color-text2: var(--text2);
+  --color-muted: var(--muted);
+  --color-muted2: var(--muted2);
+  --color-soft: var(--soft);
+  --color-track: var(--track);
+  --color-line: var(--line);
+  --color-line2: var(--line2);
+  --color-seg: var(--seg);
+  --color-ink: var(--ink);
+  --color-inkfg: var(--inkfg);
+  --color-panel: var(--panel);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-bg font-sans text-text;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold;
+    letter-spacing: -0.035em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 2px;
+  }
+  [data-theme='light'] :focus-visible,
+  [data-theme='ocean'] :focus-visible {
+    outline-color: var(--ink);
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility eyebrow {
+  @apply font-mono text-xs tracking-[0.08em] text-muted2 uppercase;
+}

@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#dcdff0;color:#0e0f0c;font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}a{color:#0e0f0c;text-decoration:none}a:hover{color:#4d5c12}*{box-sizing:border-box}</style>
+</helmet>
+<div style="display:flex;justify-content:center;align-items:flex-start;min-height:100vh;background:var(--outer,#dcdff0);padding:{{ outerPad }};--bg:{{ th.bg }};--outer:{{ th.outer }};--card:{{ th.card }};--text:{{ th.text }};--text2:{{ th.text2 }};--muted:{{ th.muted }};--muted2:{{ th.muted2 }};--soft:{{ th.soft }};--track:{{ th.track }};--line:{{ th.line }};--line2:{{ th.line2 }};--seg:{{ th.seg }};--ink:{{ th.ink }};--inkfg:{{ th.inkfg }};--panel:{{ th.panel }};color:var(--text,#0e0f0c)">
+<div style="display:flex;container-type:inline-size;background:var(--bg,#eceef8);position:relative;width:{{ shellW }};height:{{ shellH }};min-height:{{ shellMinH }};border-radius:{{ shellR }};overflow:{{ shellOverflow }};box-shadow:{{ shellShadow }}">
+  <sc-if value="{{ signedOut }}" hint-placeholder-val="{{ false }}">
+  <div style="flex:1;display:flex;flex-wrap:wrap;min-height:100vh;padding:12px;gap:12px">
+    <div style="flex:1 1 420px;position:relative;overflow:hidden;border-radius:28px;background:var(--panel,#0e0f0c);color:#fff;padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:520px">
+      <div style="position:absolute;right:-120px;bottom:-120px;width:420px;height:420px;border-radius:50%;border:70px solid #1b1d26"></div>
+      <div style="position:relative;display:flex;align-items:center;gap:10px"><div style="width:36px;height:36px;border-radius:10px;background:#d4f25a;color:#0e0f0c;display:grid;place-items:center"><div style="width:14px;height:14px;border-radius:50%;background:var(--ink,#0e0f0c)"></div></div><span style="font-size:18px;font-weight:600;letter-spacing:-.02em">Pennywise</span></div>
+      <div style="position:relative">
+        <h1 style="font-size:clamp(36px,5cqi,60px);font-weight:600;letter-spacing:-.045em;line-height:1;margin:0;max-width:520px;text-wrap:pretty">Know where every pound goes.</h1>
+        <p style="color:#a3a59c;font-size:16px;line-height:1.5;margin:16px 0 0;max-width:420px">Budgets, alerts and expense approvals — for you or your whole company.</p>
+      </div>
+      <div style="position:relative;display:flex;gap:10px;flex-wrap:wrap">
+        <div style="padding:14px 18px;border-radius:18px;background:#1b1d26"><div style="font-size:12px;color:#a3a59c">Eating out</div><div style="font-family:'Geist Mono',monospace;font-size:16px;margin-top:4px">84% of £250</div></div>
+        <div style="padding:14px 18px;border-radius:18px;background:#d4f25a;color:#0e0f0c"><div style="font-size:12px">Claim approved</div><div style="font-family:'Geist Mono',monospace;font-size:16px;margin-top:4px">+£186.40</div></div>
+      </div>
+    </div>
+    <div style="flex:1 1 380px;display:grid;place-items:center;padding:32px 16px">
+      <sc-if value="{{ av.signin }}" hint-placeholder-val="{{ true }}"><div style="width:100%;max-width:380px;display:flex;flex-direction:column;gap:16px">
+        <div><h2 style="font-size:30px;font-weight:600;letter-spacing:-.035em;margin:0">Welcome back</h2><div style="font-size:14px;color:var(--muted,#6b6d66);margin-top:6px">Sign in to your workspace.</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:500;color:var(--text2,#4a4c45)">Email</span><div style="height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#e4e4de);background:var(--card,#fff);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;white-space:nowrap;overflow:hidden"><span>amara@okafor.co.uk</span></div></div>
+        <div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:500;color:var(--text2,#4a4c45)">Password</span><div style="height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#e4e4de);background:var(--card,#fff);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;white-space:nowrap;overflow:hidden"><span>••••••••••</span><span onClick="{{ auth.reset }}" style="font-size:12px;color:var(--text2,#4a4c45);text-decoration:underline;cursor:pointer">Forgot?</span></div></div>
+        <span onClick="{{ signIn }}" style="height:48px;border-radius:999px;background:var(--panel,#0e0f0c);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:500;cursor:pointer;margin-top:4px">Sign in</span>
+        <div style="display:flex;align-items:center;gap:12px;font-size:12px;color:var(--muted2,#8a8c84)"><span style="flex:1;height:1px;background:var(--line,#d6d8e6)"></span>or<span style="flex:1;height:1px;background:var(--line,#d6d8e6)"></span></div>
+        <span onClick="{{ signIn }}" style="height:48px;border-radius:999px;background:#d4f25a;color:#0e0f0c;display:grid;place-items:center;font-size:15px;font-weight:600;cursor:pointer">Try the demo — no sign-up</span>
+        <div style="font-size:14px;color:var(--muted,#6b6d66);text-align:center">New here? <span onClick="{{ auth.signup }}" style="color:var(--text,#0e0f0c);font-weight:500;text-decoration:underline;cursor:pointer">Create an account</span></div>
+      </div></sc-if>
+      <sc-if value="{{ av.signup }}" hint-placeholder-val="{{ false }}"><div style="width:100%;max-width:380px;display:flex;flex-direction:column;gap:16px">
+        <div><h2 style="font-size:30px;font-weight:600;letter-spacing:-.035em;margin:0">Create your account</h2><div style="font-size:14px;color:var(--muted,#6b6d66);margin-top:6px;line-height:1.5;text-wrap:pretty">Free for personal use. Set up a company workspace any time.</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:500;color:var(--text2,#4a4c45)">Full name</span><div style="height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#e4e4de);background:var(--card,#fff);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;white-space:nowrap;overflow:hidden"><span style="overflow:hidden;text-overflow:ellipsis">Amara Okafor</span></div></div>
+        <div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:500;color:var(--text2,#4a4c45)">Email</span><div style="height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#e4e4de);background:var(--card,#fff);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;white-space:nowrap;overflow:hidden"><span style="overflow:hidden;text-overflow:ellipsis">amara@okafor.co.uk</span></div></div>
+        <div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:500;color:var(--text2,#4a4c45)">Password</span><div style="height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#e4e4de);background:var(--card,#fff);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;white-space:nowrap;overflow:hidden"><span style="overflow:hidden;text-overflow:ellipsis">••••••••••••</span><span style="font-size:11px;font-weight:600;color:#4d7a12">Strong</span></div></div>
+        <div style="display:flex;gap:4px"><span style="flex:1;height:4px;border-radius:999px;background:#9fcf3a"></span><span style="flex:1;height:4px;border-radius:999px;background:#9fcf3a"></span><span style="flex:1;height:4px;border-radius:999px;background:#9fcf3a"></span><span style="flex:1;height:4px;border-radius:999px;background:var(--track,#eeeee9)"></span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:500;color:var(--text2,#4a4c45)">I'm setting up</span>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div style="padding:12px 14px;border-radius:14px;border:2px solid var(--text,#0e0f0c);background:var(--card,#fff)"><div style="font-size:14px;font-weight:600">Personal</div><div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:2px">Just my money</div></div>
+            <div style="padding:12px 14px;border-radius:14px;border:1px solid var(--line,#e4e4de);background:var(--card,#fff)"><div style="font-size:14px;font-weight:600">Company</div><div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:2px">Team expenses</div></div>
+          </div>
+        </div>
+        <span onClick="{{ auth.verify }}" style="height:48px;border-radius:999px;background:var(--panel,#0e0f0c);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:500;cursor:pointer;margin-top:4px" style-hover="opacity:.9">Create account</span>
+        <div style="font-size:12px;color:var(--muted2,#8a8c84);text-align:center;line-height:1.5">By continuing you agree to the Terms and Privacy Policy.</div>
+        <div style="font-size:14px;color:var(--muted,#6b6d66);text-align:center">Already have an account? <span onClick="{{ auth.signin }}" style="color:var(--text,#0e0f0c);font-weight:500;text-decoration:underline;cursor:pointer">Sign in</span></div>
+      </div></sc-if>
+      <sc-if value="{{ av.verify }}" hint-placeholder-val="{{ false }}"><div style="width:100%;max-width:380px;display:flex;flex-direction:column;gap:16px">
+        <div style="width:64px;height:64px;border-radius:20px;background:#d4f25a;color:#0e0f0c;display:grid;place-items:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></div>
+        <div><h2 style="font-size:30px;font-weight:600;letter-spacing:-.035em;margin:0">Check your inbox</h2><div style="font-size:14px;color:var(--muted,#6b6d66);margin-top:6px;line-height:1.5;text-wrap:pretty">We sent a 6-digit code to <strong style="color:var(--text,#0e0f0c);font-weight:600">amara@okafor.co.uk</strong>. It expires in 15 minutes.</div></div>
+        <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px">
+          <sc-for list="{{ otp }}" as="d" hint-placeholder-count="6"><div style="height:56px;border-radius:14px;display:grid;place-items:center;font-family:'Geist Mono',monospace;font-size:22px;font-weight:500;background:var(--card,#fff);border:{{ d.border }}">{{ d.v }}</div></sc-for>
+        </div>
+        <span onClick="{{ signIn }}" style="height:48px;border-radius:999px;background:var(--panel,#0e0f0c);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:500;cursor:pointer;margin-top:4px" style-hover="opacity:.9">Verify email</span>
+        <div style="font-size:14px;color:var(--muted,#6b6d66);text-align:center">Didn't get it? <span style="color:var(--text,#0e0f0c);font-weight:500">Resend in 0:42</span></div>
+        <div style="font-size:14px;color:var(--muted,#6b6d66);text-align:center">Wrong email? <span onClick="{{ auth.signup }}" style="color:var(--text,#0e0f0c);font-weight:500;text-decoration:underline;cursor:pointer">Go back</span></div>
+      </div></sc-if>
+      <sc-if value="{{ av.reset }}" hint-placeholder-val="{{ false }}"><div style="width:100%;max-width:380px;display:flex;flex-direction:column;gap:16px">
+        <sc-if value="{{ resetSent }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div style="width:64px;height:64px;border-radius:20px;background:#eef8c8;color:#4d5c12;display:grid;place-items:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></div>
+            <div><h2 style="font-size:30px;font-weight:600;letter-spacing:-.035em;margin:0">Reset link sent</h2><div style="font-size:14px;color:var(--muted,#6b6d66);margin-top:6px;line-height:1.5;text-wrap:pretty">If an account exists for amara@okafor.co.uk, a reset link is on its way. It works once and expires in 1 hour.</div></div>
+            <span onClick="{{ auth.signin }}" style="height:48px;border-radius:999px;background:var(--panel,#0e0f0c);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:500;cursor:pointer;margin-top:4px" style-hover="opacity:.9">Back to sign in</span>
+          </div>
+        </sc-if>
+        <sc-if value="{{ resetForm }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div><h2 style="font-size:30px;font-weight:600;letter-spacing:-.035em;margin:0">Reset your password</h2><div style="font-size:14px;color:var(--muted,#6b6d66);margin-top:6px;line-height:1.5;text-wrap:pretty">Enter your email and we'll send you a link to choose a new one.</div></div>
+            <div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:500;color:var(--text2,#4a4c45)">Email</span><div style="height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#e4e4de);background:var(--card,#fff);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;white-space:nowrap;overflow:hidden"><span style="overflow:hidden;text-overflow:ellipsis">amara@okafor.co.uk</span></div></div>
+            <span onClick="{{ auth.sent }}" style="height:48px;border-radius:999px;background:var(--panel,#0e0f0c);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:500;cursor:pointer;margin-top:4px" style-hover="opacity:.9">Send reset link</span>
+            <div style="font-size:14px;color:var(--muted,#6b6d66);text-align:center">Remembered it? <span onClick="{{ auth.signin }}" style="color:var(--text,#0e0f0c);font-weight:500;text-decoration:underline;cursor:pointer">Sign in</span></div>
+          </div>
+        </sc-if>
+      </div></sc-if>
+    </div>
+  </div>
+  </sc-if>
+  <sc-if value="{{ railOn }}" hint-placeholder-val="{{ true }}">
+  <aside style="width:84px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:2px;overflow-y:auto;padding:24px 0;position:sticky;top:0;height:{{ railH }}">
+    <div style="width:40px;height:40px;border-radius:12px;background:var(--panel,#0e0f0c);display:grid;place-items:center;margin-bottom:20px"><div style="width:16px;height:16px;border-radius:50%;background:#d4f25a;color:#0e0f0c"></div></div>
+    <div title="Dashboard" onClick="{{ go.dashboard }}"  style="position:relative;width:64px;padding:8px 0 7px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;background:{{ nav.dashboard.bg }};color:{{ nav.dashboard.fg }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg><span style="font-size:10px;font-weight:500;line-height:1;letter-spacing:.01em">Dashboard</span></div>
+    <div title="Transactions" onClick="{{ go.transactions }}"  style="position:relative;width:64px;padding:8px 0 7px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;background:{{ nav.transactions.bg }};color:{{ nav.transactions.fg }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg><span style="font-size:10px;font-weight:500;line-height:1;letter-spacing:.01em">Transactions</span></div>
+    <sc-if value="{{ isApprover }}" hint-placeholder-val="{{ false }}"><div title="Approvals" onClick="{{ go.approvals }}"  style="position:relative;width:64px;padding:8px 0 7px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;background:{{ nav.approvals.bg }};color:{{ nav.approvals.fg }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><span style="font-size:10px;font-weight:500;line-height:1;letter-spacing:.01em">Approvals</span><span style="position:absolute;top:4px;right:3px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#d4f25a;color:#0e0f0c;font-size:10px;font-weight:700;display:grid;place-items:center;border:2px solid var(--bg,#eceef8)">{{ approvalCount }}</span></div></sc-if>
+    <div title="Budgets" onClick="{{ go.budgets }}"  style="position:relative;width:64px;padding:8px 0 7px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;background:{{ nav.budgets.bg }};color:{{ nav.budgets.fg }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg><span style="font-size:10px;font-weight:500;line-height:1;letter-spacing:.01em">Budgets</span></div>
+    <sc-if value="{{ seesMoney }}" hint-placeholder-val="{{ true }}"><div title="Accounts" onClick="{{ go.accounts }}"  style="position:relative;width:64px;padding:8px 0 7px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;background:{{ nav.accounts.bg }};color:{{ nav.accounts.fg }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg><span style="font-size:10px;font-weight:500;line-height:1;letter-spacing:.01em">Accounts</span></div></sc-if>
+    <div title="Categories" onClick="{{ go.categories }}"  style="position:relative;width:64px;padding:8px 0 7px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;background:{{ nav.categories.bg }};color:{{ nav.categories.fg }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"></path><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"></circle></svg><span style="font-size:10px;font-weight:500;line-height:1;letter-spacing:.01em">Categories</span></div>
+    <sc-if value="{{ seesMoney }}" hint-placeholder-val="{{ true }}"><div title="Reports" onClick="{{ go.reports }}"  style="position:relative;width:64px;padding:8px 0 7px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;background:{{ nav.reports.bg }};color:{{ nav.reports.fg }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg><span style="font-size:10px;font-weight:500;line-height:1;letter-spacing:.01em">Reports</span></div></sc-if>
+    <sc-if value="{{ seesMoney }}" hint-placeholder-val="{{ true }}"><div title="Recurring" onClick="{{ go.recurring }}"  style="position:relative;width:64px;padding:8px 0 7px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;background:{{ nav.recurring.bg }};color:{{ nav.recurring.fg }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"></path><path d="M3 11v-1a4 4 0 0 1 4-4h14"></path><path d="m7 22-4-4 4-4"></path><path d="M21 13v1a4 4 0 0 1-4 4H3"></path></svg><span style="font-size:10px;font-weight:500;line-height:1;letter-spacing:.01em">Recurring</span></div></sc-if>
+    <sc-if value="{{ showReimbNav }}" hint-placeholder-val="{{ false }}"><div title="Reimburse" onClick="{{ go.reimbursements }}"  style="position:relative;width:64px;padding:8px 0 7px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;background:{{ nav.reimbursements.bg }};color:{{ nav.reimbursements.fg }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"></path><path d="M12 17.5v-11"></path></svg><span style="font-size:10px;font-weight:500;line-height:1;letter-spacing:.01em">Reimburse</span></div></sc-if>
+    <sc-if value="{{ showMembers }}" hint-placeholder-val="{{ false }}"><div title="Members" onClick="{{ go.members }}"  style="position:relative;width:64px;padding:8px 0 7px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;background:{{ nav.members.bg }};color:{{ nav.members.fg }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span style="font-size:10px;font-weight:500;line-height:1;letter-spacing:.01em">Members</span></div></sc-if>
+    <div style="margin-top:auto"></div>
+    <div title="Settings" onClick="{{ go.settings }}"  style="position:relative;width:64px;padding:8px 0 7px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;background:{{ nav.settings.bg }};color:{{ nav.settings.fg }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4h-7"></path><path d="M10 4H3"></path><path d="M21 12h-9"></path><path d="M8 12H3"></path><path d="M21 20h-5"></path><path d="M12 20H3"></path><path d="M14 2v4"></path><path d="M8 10v4"></path><path d="M16 18v4"></path></svg><span style="font-size:10px;font-weight:500;line-height:1;letter-spacing:.01em">Settings</span></div>
+    <div title="Sign out" onClick="{{ signOut }}" style="margin-top:6px;width:40px;height:40px;border-radius:50%;background:var(--seg,#d4d7ea);display:grid;place-items:center;font-size:13px;font-weight:600;cursor:pointer">{{ userInitials }}</div>
+  </aside>
+  </sc-if>
+
+  <sc-if value="{{ authed }}" hint-placeholder-val="{{ true }}">
+  <main style="flex:1;min-width:0;display:flex;flex-direction:column;gap:20px;padding:{{ mainPad }}">
+    <sc-if value="{{ demo }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 8px 8px 16px;border-radius:16px;background:var(--panel,#0e0f0c);color:#fff;font-size:13px">
+        <span style="display:flex;align-items:center;gap:8px;font-weight:600"><span style="width:8px;height:8px;border-radius:50%;background:#d4f25a;color:#0e0f0c"></span>Demo workspace</span>
+        <span style="color:#a3a59c;flex:1;min-width:180px">Resets in 23h 12m · Email, invites and deletion are switched off</span>
+        <sc-if value="{{ isCompany }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="color:#a3a59c">View as</span>
+            <div style="display:flex;padding:3px;border-radius:999px;background:#24261f">
+              <sc-for list="{{ demoRoles }}" as="r" hint-placeholder-count="3">
+                <span style="padding:6px 12px;border-radius:999px;font-weight:500;white-space:nowrap;background:{{ r.bg }};color:{{ r.fg }}">{{ r.label }}</span>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <header style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div style="position:relative;min-width:0">
+        <div onClick="{{ toggleWs }}" style="cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 12px 8px 8px;border-radius:999px;background:var(--card,#fff);border:1px solid var(--line,#e4e4de);font-size:14px;font-weight:500;white-space:nowrap">
+        <span style="width:24px;height:24px;border-radius:50%;background:#d4f25a;color:#0e0f0c;display:grid;place-items:center;font-size:11px;font-weight:700">{{ wsInitials }}</span>{{ wsName }}<span style="color:var(--muted2,#8a8c84)">· {{ wsType }}</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="stroke:var(--muted2,var(--muted2,#8a8c84))" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+      </div>
+        <sc-if value="{{ wsOpen }}" hint-placeholder-val="{{ false }}">
+          <div onClick="{{ toggleWs }}" style="position:fixed;inset:0;z-index:25"></div>
+          <div style="position:absolute;top:calc(100% + 8px);left:0;z-index:26;width:300px;max-width:calc(100vw - 32px);padding:8px;border-radius:20px;background:var(--card,#fff);border:1px solid var(--line,#e4e4de);box-shadow:0 20px 50px rgba(10,11,20,.22);display:flex;flex-direction:column;gap:2px">
+            <div style="padding:8px 10px 6px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted2,#8a8c84)">Workspaces</div>
+            <sc-for list="{{ wsList }}" as="w" hint-placeholder-count="2">
+              <div onClick="{{ w.onClick }}" style="display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;cursor:pointer;background:{{ w.bg }}" style-hover="background:var(--soft,#f1f2f8)">
+                <span style="width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:{{ w.avBg }};color:#0e0f0c">{{ w.initials }}</span>
+                <div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600">{{ w.name }}</div><div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:1px">{{ w.sub }}</div></div>
+                <span style="font-size:14px;font-weight:700;color:#4d7a12">{{ w.check }}</span>
+              </div>
+            </sc-for>
+            <div style="height:1px;background:var(--line,#e4e4de);margin:6px 4px"></div>
+            <div style="display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;cursor:pointer;font-size:14px;font-weight:500" style-hover="background:var(--soft,#f1f2f8)"><span style="width:36px;height:36px;border-radius:50%;border:1.5px dashed var(--line2,#c9cbd9);display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></span>Create a company workspace</div>
+          </div>
+        </sc-if>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;align-items:center;gap:8px;min-width:240px;height:40px;padding:0 14px;border-radius:999px;background:var(--card,#fff);border:1px solid var(--line,#e4e4de);color:var(--muted2,#8a8c84);font-size:14px;white-space:nowrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>Search transactions<span style="margin-left:auto;font-family:'Geist Mono',monospace;font-size:11px;padding:2px 6px;border-radius:6px;background:var(--bg,#eceef8)">⌘K</span>
+          </div>
+        </sc-if>
+        <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--card,#fff);border:1px solid var(--line,#e4e4de);display:grid;place-items:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></div>
+        </sc-if>
+        <div style="display:flex;align-items:center;gap:2px;padding:4px;height:44px;border-radius:999px;background:var(--card,#fff);border:1px solid var(--line,#e4e4de)"><sc-for list="{{ themes }}" as="t" hint-placeholder-count="3"><span title="{{ t.name }}" onClick="{{ t.onClick }}" style="width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer;box-shadow:inset 0 0 0 2px {{ t.ring }}"><span style="width:20px;height:20px;border-radius:50%;background:{{ t.swatch }}"></span></span></sc-for></div>
+        <div title="Notifications" onClick="{{ go.notifications }}" style="cursor:pointer;position:relative;width:44px;height:44px;flex-shrink:0;border-radius:50%;background:{{ bellBg }};color:{{ bellFg }};border:1px solid var(--line,#e4e4de);display:grid;place-items:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg><sc-if value="{{ hasUnread }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#ff5a36;color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;border:2px solid var(--bg,#eceef8)">{{ unreadCount }}</span></sc-if></div>
+      </div>
+    </header>
+
+    <sc-if value="{{ pg.dashboard }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:8px 0 4px">
+      <div>
+        <div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2,#8a8c84)">Sun 29 Nov 2026{{ roleSuffix }}</div>
+        <h1 style="font-size:clamp(28px,4.2cqi,40px);font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:8px 0 0">{{ greeting }}</h1>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <div style="display:flex;padding:4px;border-radius:999px;background:var(--seg,#dfe1f0);font-size:13px;font-weight:500">
+          <sc-for list="{{ periods }}" as="p" hint-placeholder-count="3"><span onClick="{{ p.onClick }}" style="padding:7px 14px;border-radius:999px;cursor:pointer;background:{{ p.bg }};color:{{ p.fg }};box-shadow:{{ p.sh }}">{{ p.label }}</span></sc-for>
+        </div>
+        <button onClick="{{ openDrawer }}" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--panel,#0e0f0c);color:#fff;font:inherit;font-size:14px;font-weight:500;cursor:pointer" style-hover="background:#2a2c26"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d4f25a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>{{ addLabel }}</button>
+      </div>
+    </div>
+
+    <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+      <section style="display:flex;flex-wrap:wrap;gap:16px">
+        <div style="flex:2 1 480px;position:relative;overflow:hidden;padding:32px;border-radius:24px;background:var(--panel,#0e0f0c);color:#fff;display:flex;flex-direction:column;gap:24px">
+          <div style="position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;border:40px solid #1d1f19"></div>
+          <div style="position:relative">
+            <div style="display:inline-flex;padding:5px 10px;border-radius:999px;background:#d4f25a;color:#0e0f0c;font-size:12px;font-weight:600">New workspace</div>
+            <h2 style="font-size:clamp(28px,4cqi,40px);font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:16px 0 0;max-width:480px;text-wrap:pretty">Your money, all in one place — once you add some.</h2>
+            <p style="color:#a3a59c;font-size:15px;line-height:1.5;margin:12px 0 0;max-width:440px">Your Main account is ready. Add a transaction and set a budget, and this page fills itself in.</p>
+          </div>
+          <div style="position:relative;display:flex;gap:8px;flex-wrap:wrap">
+            <span style="display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:#d4f25a;color:#0e0f0c;font-size:14px;font-weight:600">Add first transaction</span>
+            <span style="display:flex;align-items:center;height:44px;padding:0 18px;border-radius:999px;border:1px solid #3a3c35;font-size:14px;font-weight:500">Try the demo instead</span>
+          </div>
+        </div>
+        <div style="flex:1 1 280px;padding:24px;border-radius:24px;background:var(--card,#fff);display:flex;flex-direction:column;gap:6px">
+          <h2 style="font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0 0 10px">Get set up · 1 of 3</h2>
+          <sc-for list="{{ setup }}" as="s" hint-placeholder-count="3">
+            <div style="display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line,#f0f0eb)">
+              <span style="width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:'Geist Mono',monospace;font-size:13px;font-weight:500;flex-shrink:0;background:{{ s.bg }};color:{{ s.fg }}">{{ s.mark }}</span>
+              <div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:500">{{ s.title }}</div><div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:2px">{{ s.sub }}</div></div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+      <section style="display:flex;flex-wrap:wrap;gap:16px">
+        <div style="flex:2 1 480px;padding:24px;border-radius:24px;background:var(--card,#fff)">
+          <h2 style="font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0">Cash flow</h2>
+          <div style="position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;align-items:end;height:180px;margin-top:20px">
+            <div style="height:30%;border-radius:8px;background:var(--soft,#f1f1ec)"></div><div style="height:45%;border-radius:8px;background:var(--soft,#f1f1ec)"></div><div style="height:38%;border-radius:8px;background:var(--soft,#f1f1ec)"></div><div style="height:60%;border-radius:8px;background:var(--soft,#f1f1ec)"></div><div style="height:50%;border-radius:8px;background:var(--soft,#f1f1ec)"></div><div style="height:72%;border-radius:8px;background:var(--soft,#f1f1ec)"></div>
+            <div style="position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:var(--muted,#6b6d66)">Your first month of income and spending will show here</div>
+          </div>
+        </div>
+        <div style="flex:1 1 280px;padding:24px;border-radius:24px;background:var(--card,#fff);display:flex;flex-direction:column;gap:14px">
+          <h2 style="font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0">Budgets</h2>
+          <div style="flex:1;display:grid;place-items:center;text-align:center;padding:24px;border-radius:16px;border:1.5px dashed var(--line,#e4e4de);font-size:14px;color:var(--muted,#6b6d66)">No budgets yet.<br>Set one, and you'll get an alert at 80% and 100%.</div>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ full }}" hint-placeholder-val="{{ true }}">
+      <sc-if value="{{ seesMoney }}" hint-placeholder-val="{{ true }}">
+        <section style="display:flex;flex-wrap:wrap;gap:16px">
+          <div style="flex:2 1 520px;position:relative;overflow:hidden;padding:28px;border-radius:24px;background:var(--panel,#0e0f0c);color:#fff;min-height:260px;display:flex;flex-direction:column;justify-content:space-between">
+            <div style="position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap">
+              <div>
+                <div style="font-size:14px;color:#a3a59c">{{ hero.label }}</div>
+                <div style="font-size:clamp(40px,6cqi,60px);font-weight:600;letter-spacing:-.045em;line-height:1;margin-top:10px;font-variant-numeric:tabular-nums">{{ hero.whole }}<span style="color:var(--muted,#6b6d66)">{{ hero.pence }}</span></div>
+                <div style="display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:5px 10px;border-radius:999px;background:#d4f25a;color:#0e0f0c;font-size:12px;font-weight:600"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>{{ hero.delta }}</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;min-width:190px">
+                <sc-for list="{{ hero.accounts }}" as="a" hint-placeholder-count="3">
+                  <div style="display:flex;justify-content:space-between;gap:16px"><span style="color:#a3a59c">{{ a.name }}</span><span style="font-family:'Geist Mono',monospace">{{ a.amount }}</span></div>
+                </sc-for>
+              </div>
+            </div>
+            <svg viewBox="0 0 600 120" preserveAspectRatio="none" style="position:absolute;left:0;right:0;bottom:0;width:100%;height:120px">
+              <defs><linearGradient id="bal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4f25a" stop-opacity=".28"></stop><stop offset="1" stop-color="#d4f25a" stop-opacity="0"></stop></linearGradient></defs>
+              <path d="M0 92 C40 88 70 70 110 74 S180 96 220 80 S290 50 330 58 S400 78 440 52 S520 30 560 26 L600 20 L600 120 L0 120 Z" fill="url(#bal)"></path>
+              <path d="M0 92 C40 88 70 70 110 74 S180 96 220 80 S290 50 330 58 S400 78 440 52 S520 30 560 26 L600 20" fill="none" stroke="#d4f25a" stroke-width="2.5" vector-effect="non-scaling-stroke"></path>
+            </svg>
+          </div>
+          <div style="flex:1 1 260px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+            <sc-for list="{{ stats }}" as="s" hint-placeholder-count="2">
+              <div style="padding:22px;border-radius:24px;background:var(--card,#fff);display:flex;flex-direction:column;justify-content:space-between;gap:12px">
+                <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:14px;color:var(--muted,#6b6d66)">{{ s.label }}</span><span style="font-family:'Geist Mono',monospace;font-size:11px;padding:3px 8px;border-radius:999px;background:{{ s.chipBg }};color:{{ s.chipFg }}">{{ s.chip }}</span></div>
+                <div style="font-size:30px;font-weight:600;letter-spacing:-.035em">{{ s.value }}</div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+                  <div style="flex:1;height:6px;border-radius:999px;background:var(--track,#eeeee9)"><div style="height:100%;border-radius:999px;width:{{ s.pct }};background:{{ s.bar }}"></div></div>
+                </div>
+                <div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:-4px">{{ s.note }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{ isStaff }}" hint-placeholder-val="{{ false }}">
+        <section style="display:flex;flex-wrap:wrap;gap:16px">
+          <div style="flex:2 1 520px;position:relative;overflow:hidden;padding:28px;border-radius:24px;background:var(--panel,#0e0f0c);color:#fff;display:flex;flex-direction:column;gap:24px">
+            <div style="position:absolute;right:-70px;bottom:-110px;width:280px;height:280px;border-radius:50%;border:44px solid #1d1f19"></div>
+            <div style="position:relative">
+              <div style="font-size:14px;color:#a3a59c">My expenses · November</div>
+              <div style="font-size:clamp(40px,6cqi,60px);font-weight:600;letter-spacing:-.045em;line-height:1;margin-top:10px">£486<span style="color:var(--muted,#6b6d66)">.20</span></div>
+            </div>
+            <div style="position:relative;display:flex;gap:8px;flex-wrap:wrap">
+              <sc-for list="{{ myStatus }}" as="m" hint-placeholder-count="4">
+                <div style="padding:10px 14px;border-radius:14px;background:#1d1f19;min-width:110px">
+                  <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#a3a59c"><span style="width:7px;height:7px;border-radius:50%;background:{{ m.dot }}"></span>{{ m.label }}</div>
+                  <div style="font-family:'Geist Mono',monospace;font-size:15px;margin-top:4px">{{ m.amount }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="flex:1 1 260px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+            <div style="padding:22px;border-radius:24px;background:#d4f25a;color:#0e0f0c;display:flex;flex-direction:column;justify-content:space-between;gap:10px">
+              <span style="font-size:14px;color:#3a4a08">Owed to you</span>
+              <div style="font-size:30px;font-weight:600;letter-spacing:-.035em">£148.60</div>
+              <div style="font-size:12px;color:#3a4a08">Paid with 05/12 payroll · 3 approved claims</div>
+            </div>
+            <div style="padding:22px;border-radius:24px;background:var(--card,#fff);display:flex;flex-direction:column;justify-content:space-between;gap:10px">
+              <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:14px;color:var(--muted,#6b6d66)">Marketing budget</span><span style="font-family:'Geist Mono',monospace;font-size:11px;padding:3px 8px;border-radius:999px;background:var(--soft,#f1f1ec);color:var(--text2,#4a4c45)">68%</span></div>
+              <div style="font-size:30px;font-weight:600;letter-spacing:-.035em">£3,200 <span style="font-size:15px;font-weight:500;color:var(--muted2,#8a8c84);letter-spacing:0">left</span></div>
+              <div style="display:flex;height:6px;border-radius:999px;background:var(--track,#eeeee9);overflow:hidden"><div style="width:68%;background:var(--ink,#0e0f0c)"></div><div style="width:11%;background:#c3d96a"></div></div>
+              <div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:-4px">£1,120 committed in pending claims</div>
+            </div>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{ showAlert }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;align-items:center;gap:14px;padding:12px 12px 12px 16px;border-radius:16px;background:var(--card,#fff);border:1px solid #ffd9cf;font-size:14px">
+          <span style="width:32px;height:32px;border-radius:10px;background:#fff0eb;color:#d13d1b;display:grid;place-items:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg></span>
+          <span style="flex:1;text-wrap:pretty"><strong style="font-weight:600">{{ banner.title }}</strong> <span style="color:var(--muted,#6b6d66)">{{ banner.body }}</span></span>
+          <span style="padding:7px 14px;border-radius:999px;background:var(--bg,#eceef8);font-size:13px;font-weight:500">Review</span>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isCompany }}" hint-placeholder-val="{{ false }}">
+        <section style="display:flex;flex-wrap:wrap;gap:16px">
+          <sc-if value="{{ isApprover }}" hint-placeholder-val="{{ false }}">
+            <div style="flex:2 1 520px;min-width:0;padding:24px;border-radius:24px;background:var(--card,#fff)">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px">
+                <h2 style="font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0;display:flex;align-items:center;gap:10px">{{ queueTitle }}<span style="font-family:'Geist Mono',monospace;font-size:12px;padding:2px 8px;border-radius:999px;background:#d4f25a;color:#0e0f0c">{{ approvalCount }}</span></h2>
+                <a href="#" style="font-size:13px;color:var(--muted,#6b6d66)">Open queue</a>
+              </div>
+              <sc-for list="{{ queue }}" as="q" hint-placeholder-count="4">
+                <div style="display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line,#f0f0eb)">
+                  <div style="width:40px;height:40px;border-radius:50%;background:var(--soft,#f1f1ec);display:grid;place-items:center;font-size:13px;font-weight:600">{{ q.initials }}</div>
+                  <div style="min-width:0">
+                    <div style="font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ q.title }}</div>
+                    <div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:2px">{{ q.person }} · {{ q.meta }}</div>
+                  </div>
+                  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+                    <span style="font-family:'Geist Mono',monospace;font-size:14px;font-weight:500">{{ q.amount }}</span>
+                    <span style="font-size:11px;font-weight:500;padding:2px 8px;border-radius:999px;white-space:nowrap;background:{{ q.tagBg }};color:{{ q.tagFg }}">{{ q.waiting }}</span>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ isMember }}" hint-placeholder-val="{{ false }}">
+            <div style="flex:2 1 520px;min-width:0;padding:24px;border-radius:24px;background:var(--card,#fff)">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+                <div>
+                  <h2 style="font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0">Client dinner — Hawksmoor</h2>
+                  <div style="font-size:13px;color:var(--muted,#6b6d66);margin-top:4px">Submitted 25/11/2026 · Receipt attached</div>
+                </div>
+                <span style="font-family:'Geist Mono',monospace;font-size:20px;font-weight:500">£186.40</span>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:28px">
+                <sc-for list="{{ track }}" as="t" hint-placeholder-count="4">
+                  <div style="display:flex;flex-direction:column;gap:10px">
+                    <div style="height:6px;border-radius:999px;background:{{ t.bar }}"></div>
+                    <div style="font-size:13px;font-weight:500">{{ t.label }}</div>
+                    <div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:-6px">{{ t.sub }}</div>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;margin-top:24px;padding:12px 14px;border-radius:14px;background:var(--soft,#f6f6f2);font-size:13px;color:var(--text2,#4a4c45)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                Priya approved on 26/11. Now with Finance — a reminder goes out after 3 working days.
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ showReimb }}" hint-placeholder-val="{{ false }}">
+            <div style="flex:1 1 300px;padding:24px;border-radius:24px;background:var(--card,#fff);display:flex;flex-direction:column;gap:16px">
+              <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0">Reimbursements owed</h2><span style="font-size:12px;color:var(--muted2,#8a8c84)">Payroll 05/12</span></div>
+              <div><div style="font-size:32px;font-weight:600;letter-spacing:-.035em">£1,204<span style="color:var(--muted2,#b3b5ac)">.70</span></div><div style="font-size:13px;color:var(--muted,#6b6d66);margin-top:2px">to 6 people, for out-of-pocket expenses</div></div>
+              <div style="display:flex;flex-direction:column;gap:12px">
+                <sc-for list="{{ owed }}" as="o" hint-placeholder-count="3">
+                  <div style="display:flex;align-items:center;gap:10px;font-size:14px">
+                    <span style="width:30px;height:30px;border-radius:50%;background:var(--soft,#f1f1ec);display:grid;place-items:center;font-size:11px;font-weight:600">{{ o.initials }}</span>{{ o.name }}<span style="margin-left:auto;font-family:'Geist Mono',monospace;font-size:13px">{{ o.amount }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ isLM }}" hint-placeholder-val="{{ false }}">
+            <div style="flex:1 1 300px;padding:24px;border-radius:24px;background:var(--card,#fff);display:flex;flex-direction:column;gap:16px">
+              <h2 style="font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0">My team · 5 direct reports</h2>
+              <div><div style="font-size:32px;font-weight:600;letter-spacing:-.035em">£2,948<span style="color:var(--muted2,#b3b5ac)">.10</span></div><div style="font-size:13px;color:var(--muted,#6b6d66);margin-top:2px">approved team spend this month</div></div>
+              <div style="display:flex;flex-direction:column;gap:12px">
+                <sc-for list="{{ team }}" as="o" hint-placeholder-count="3">
+                  <div style="display:flex;align-items:center;gap:10px;font-size:14px">
+                    <span style="width:30px;height:30px;border-radius:50%;background:var(--soft,#f1f1ec);display:grid;place-items:center;font-size:11px;font-weight:600">{{ o.initials }}</span>{{ o.name }}<span style="margin-left:auto;font-family:'Geist Mono',monospace;font-size:13px">{{ o.amount }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ isMember }}" hint-placeholder-val="{{ false }}">
+            <div style="flex:1 1 300px;padding:24px;border-radius:24px;background:var(--card,#fff);display:flex;flex-direction:column;gap:14px">
+              <h2 style="font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0">Before you submit</h2>
+              <div style="display:flex;flex-direction:column;gap:12px;font-size:14px;color:var(--text2,#4a4c45);line-height:1.45">
+                <div style="display:flex;gap:10px"><span style="font-family:'Geist Mono',monospace;color:var(--muted2,#8a8c84)">01</span>Receipts are required above £25.00.</div>
+                <div style="display:flex;gap:10px"><span style="font-family:'Geist Mono',monospace;color:var(--muted2,#8a8c84)">02</span>Claims go to Priya, then Finance.</div>
+                <div style="display:flex;gap:10px"><span style="font-family:'Geist Mono',monospace;color:var(--muted2,#8a8c84)">03</span>Approved claims are paid with the next payroll.</div>
+              </div>
+            </div>
+          </sc-if>
+        </section>
+      </sc-if>
+
+      <section style="display:flex;flex-wrap:wrap;gap:16px">
+        <sc-if value="{{ seesMoney }}" hint-placeholder-val="{{ true }}">
+          <div style="flex:2 1 520px;min-width:0;padding:24px;border-radius:24px;background:var(--card,#fff)">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+              <h2 style="font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0">Cash flow</h2>
+              <div style="display:flex;gap:16px;font-size:12px;color:var(--muted,#6b6d66)">
+                <span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:2px;background:var(--ink,#0e0f0c)"></span>{{ incomeLabel }}</span>
+                <span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:2px;background:#d4f25a;color:#0e0f0c"></span>Spent</span>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;align-items:end;height:210px;margin-top:20px;background:repeating-linear-gradient(to top,var(--track,#eeeee9) 0 1px,transparent 1px 52px)">
+              <sc-for list="{{ months }}" as="m" hint-placeholder-count="6">
+                <div style="display:flex;flex-direction:column;align-items:center;gap:10px;height:100%;justify-content:flex-end">
+                  <div style="display:flex;gap:4px;align-items:flex-end;height:180px">
+                    <div style="width:14px;border-radius:6px 6px 2px 2px;background:var(--ink,#0e0f0c);height:{{ m.inc }}"></div>
+                    <div style="width:14px;border-radius:6px 6px 2px 2px;background:{{ m.color }};height:{{ m.out }}"></div>
+                  </div>
+                  <span style="font-family:'Geist Mono',monospace;font-size:11px;color:var(--muted2,#8a8c84)">{{ m.label }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+        <div style="flex:1 1 300px;padding:24px;border-radius:24px;background:var(--card,#fff);display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h2 style="font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0">{{ budgetTitle }}</h2>
+            <a href="#" style="font-size:13px;color:var(--muted,#6b6d66)">View all</a>
+          </div>
+          <sc-for list="{{ budgets }}" as="b" hint-placeholder-count="4">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:14px"><span style="font-weight:500">{{ b.name }}</span><span style="font-family:'Geist Mono',monospace;font-size:12px;color:var(--muted,#6b6d66);white-space:nowrap;flex-shrink:0">{{ b.spent }} / {{ b.limit }}</span></div>
+              <div style="display:flex;gap:3px;margin-top:10px">
+                <sc-for list="{{ b.ticks }}" as="k" hint-placeholder-count="20">
+                  <div style="flex:1;height:18px;border-radius:3px;background:{{ k }}"></div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+          <sc-if value="{{ isCompany }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted,#6b6d66);margin-top:auto">
+              <span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:2px;background:var(--ink,#0e0f0c)"></span>Approved</span>
+              <span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:2px;background:#c3d96a"></span>Committed</span>
+              <span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:2px;background:#ff7a59"></span>Over 80%</span>
+            </div>
+          </sc-if>
+        </div>
+        <sc-if value="{{ isStaff }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:2 1 520px;min-width:0;padding:24px;border-radius:24px;background:var(--card,#fff);display:flex;flex-direction:column;gap:14px">
+            <h2 style="font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0">Alerts</h2>
+            <sc-for list="{{ alerts }}" as="a" hint-placeholder-count="3">
+              <div style="display:flex;align-items:flex-start;gap:12px;padding-top:12px;border-top:1px solid var(--line,#f0f0eb)">
+                <span style="width:8px;height:8px;border-radius:50%;margin-top:6px;flex-shrink:0;background:{{ a.dot }}"></span>
+                <div style="flex:1;min-width:0;font-size:14px;line-height:1.4"><span style="font-weight:500">{{ a.title }}</span><div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:2px">{{ a.when }}</div></div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </section>
+
+      <sc-if value="{{ seesMoney }}" hint-placeholder-val="{{ true }}">
+        <section style="padding:24px;border-radius:24px;background:var(--card,#fff)">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap">
+            <div>
+              <h2 style="font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0">{{ line.title }}</h2>
+              <div style="font-size:13px;color:var(--muted,#6b6d66);margin-top:4px">{{ line.sub }}</div>
+            </div>
+            <div style="display:flex;gap:16px;font-size:12px;color:var(--muted,#6b6d66);flex-wrap:wrap">
+              <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:3px;border-radius:2px;background:var(--ink,#0e0f0c)"></span>Cumulative spend</span>
+              <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:0;border-top:2px dashed var(--muted2,#b3b5ac)"></span><span style="white-space:nowrap">Budget pace ({{ line.budget }})</span></span>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;margin-top:20px">
+            <div style="display:flex;flex-direction:column;justify-content:space-between;height:200px;font-family:'Geist Mono',monospace;font-size:11px;color:var(--muted2,#8a8c84);text-align:right;padding:2px 0">
+              <sc-for list="{{ line.axis }}" as="y" hint-placeholder-count="4"><span>{{ y }}</span></sc-for>
+            </div>
+            <div>
+              <svg viewBox="0 0 600 200" preserveAspectRatio="none" style="display:block;width:100%;height:200px;overflow:visible">
+                <defs><linearGradient id="spendfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4f25a" stop-opacity=".55"></stop><stop offset="1" stop-color="#d4f25a" stop-opacity="0"></stop></linearGradient></defs>
+                <line x1="0" y1="10" x2="600" y2="10" style="stroke:var(--track,var(--track,#eeeee9))" vector-effect="non-scaling-stroke"></line>
+                <line x1="0" y1="70" x2="600" y2="70" style="stroke:var(--track,var(--track,#eeeee9))" vector-effect="non-scaling-stroke"></line>
+                <line x1="0" y1="130" x2="600" y2="130" style="stroke:var(--track,var(--track,#eeeee9))" vector-effect="non-scaling-stroke"></line>
+                <line x1="0" y1="190" x2="600" y2="190" style="stroke:var(--line,var(--line,#e4e4de))" vector-effect="non-scaling-stroke"></line>
+                <line x1="0" y1="190" x2="600" y2="10" style="stroke:var(--muted2,var(--muted2,#b3b5ac))" stroke-width="2" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"></line>
+                <path d="{{ line.area }}" fill="url(#spendfill)"></path>
+                <path d="{{ line.path }}" fill="none" style="stroke:var(--ink,#0e0f0c)" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+                <sc-if value="{{ isCompany }}" hint-placeholder-val="{{ false }}">
+                  <path d="{{ line.proj }}" fill="none" stroke="#9fb83a" stroke-width="2.5" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"></path>
+                </sc-if>
+                <line x1="{{ line.ex }}" y1="{{ line.ey }}" x2="{{ line.ex }}" y2="190" style="stroke:var(--ink,#0e0f0c)" stroke-dasharray="2 4" vector-effect="non-scaling-stroke"></line>
+              </svg>
+              <div style="display:flex;justify-content:space-between;margin-top:8px;font-family:'Geist Mono',monospace;font-size:11px;color:var(--muted2,#8a8c84)">
+                <sc-for list="{{ line.x }}" as="x" hint-placeholder-count="5"><span>{{ x }}</span></sc-for>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section style="display:flex;flex-wrap:wrap;gap:16px">
+          <div style="flex:1 1 300px;padding:24px;border-radius:24px;background:var(--card,#fff);display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <h2 style="font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0">{{ billsTitle }}</h2>
+              <span style="font-size:12px;color:var(--muted2,#8a8c84)">Next 7 days</span>
+            </div>
+            <sc-for list="{{ bills }}" as="b" hint-placeholder-count="4">
+              <div style="display:flex;align-items:center;gap:14px;padding:10px 0;border-top:1px solid var(--line,#f0f0eb)">
+                <div style="width:44px;flex-shrink:0;text-align:center;padding:6px 0;border-radius:12px;background:var(--soft,#f6f6f2);line-height:1.1">
+                  <div style="font-size:16px;font-weight:600">{{ b.day }}</div><div style="font-family:'Geist Mono',monospace;font-size:10px;color:var(--muted2,#8a8c84)">DEC</div>
+                </div>
+                <div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:500">{{ b.name }}</div><div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:2px">{{ b.account }}</div></div>
+                <span style="font-family:'Geist Mono',monospace;font-size:14px">{{ b.amount }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="flex:1 1 300px;padding:24px;border-radius:24px;background:var(--card,#fff);display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <h2 style="font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0">Alerts</h2>
+              <span style="font-size:12px;color:var(--muted2,#8a8c84)">Last 7 days</span>
+            </div>
+            <sc-for list="{{ alerts }}" as="a" hint-placeholder-count="3">
+              <div style="display:flex;align-items:flex-start;gap:12px;padding-top:12px;border-top:1px solid var(--line,#f0f0eb)">
+                <span style="width:8px;height:8px;border-radius:50%;margin-top:6px;flex-shrink:0;background:{{ a.dot }}"></span>
+                <div style="flex:1;min-width:0;font-size:14px;line-height:1.4"><span style="font-weight:500">{{ a.title }}</span><div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:2px">{{ a.when }}</div></div>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+      </sc-if>
+
+      <section style="display:flex;flex-wrap:wrap;gap:16px">
+        <div style="flex:2 1 520px;min-width:0;padding:24px;border-radius:24px;background:var(--card,#fff)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <h2 style="font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0">{{ txTitle }}</h2>
+            <a href="#" style="font-size:13px;color:var(--muted,#6b6d66)">See all</a>
+          </div>
+          <sc-for list="{{ txns }}" as="t" hint-placeholder-count="5">
+            <div style="display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line,#f0f0eb)">
+              <div style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:600;font-size:14px;background:{{ t.bg }};color:{{ t.fg }}">{{ t.initial }}</div>
+              <div style="min-width:0">
+                <div style="font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.name }}</div>
+                <div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.sub }}</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+                <span style="font-family:'Geist Mono',monospace;font-size:14px;font-weight:500;color:{{ t.amtColor }}">{{ t.amount }}</span>
+                <span style="font-size:11px;font-weight:500;padding:2px 8px;border-radius:999px;white-space:nowrap;background:{{ t.tagBg }};color:{{ t.tagFg }}">{{ t.tag }}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{ showPie }}" hint-placeholder-val="{{ true }}">
+          <div style="flex:1 1 300px;padding:24px;border-radius:24px;background:var(--card,#fff);display:flex;flex-direction:column;gap:20px">
+            <h2 style="font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0">{{ pie.title }}</h2>
+            <div style="position:relative;width:200px;height:200px;align-self:center">
+              <svg width="200" height="200" viewBox="0 0 42 42" style="transform:rotate(-90deg)">
+                <circle cx="21" cy="21" r="15.915" fill="none" style="stroke:var(--ink,#0e0f0c)" stroke-width="6" stroke-dasharray="{{ pie.d0 }}" stroke-dashoffset="{{ pie.o0 }}"></circle>
+                <circle cx="21" cy="21" r="15.915" fill="none" stroke="#d4f25a" stroke-width="6" stroke-dasharray="{{ pie.d1 }}" stroke-dashoffset="{{ pie.o1 }}"></circle>
+                <circle cx="21" cy="21" r="15.915" fill="none" stroke="#9aa0ff" stroke-width="6" stroke-dasharray="{{ pie.d2 }}" stroke-dashoffset="{{ pie.o2 }}"></circle>
+                <circle cx="21" cy="21" r="15.915" fill="none" style="stroke:var(--line,var(--line,#e4e4de))" stroke-width="6" stroke-dasharray="{{ pie.d3 }}" stroke-dashoffset="{{ pie.o3 }}"></circle>
+              </svg>
+              <div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center">
+                <div><div style="font-size:26px;font-weight:600;letter-spacing:-.035em">{{ pie.total }}</div><div style="font-size:12px;color:var(--muted,#6b6d66)">{{ pie.sub }}</div></div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;font-size:14px">
+              <sc-for list="{{ pie.rows }}" as="r" hint-placeholder-count="4">
+                <div style="display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:3px;background:{{ r.color }}"></span>{{ r.name }}<span style="margin-left:auto;font-family:'Geist Mono',monospace;font-size:13px">{{ r.amount }}</span><span style="width:38px;text-align:right;font-size:12px;color:var(--muted2,#8a8c84)">{{ r.pct }}</span></div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+      </section>
+    </sc-if>
+
+    </sc-if>
+
+
+    <sc-if value="{{ pg.transactions }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:8px 0 4px"><div><div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2,#8a8c84)">{{ wsName }}</div><h1 style="font-size:clamp(28px,4.2cqi,40px);font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:8px 0 0">{{ pageTxTitle }}</h1></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:var(--card,#fff);border:1px solid var(--line,#e4e4de);font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer" style-hover="border-color:var(--text,#0e0f0c)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>Export CSV</span><button onClick="{{ openDrawer }}" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--panel,#0e0f0c);color:#fff;font:inherit;font-size:14px;font-weight:500;cursor:pointer" style-hover="background:#2a2c26"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d4f25a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>{{ addLabel }}</button></div></div>
+      <section style="display:flex;flex-wrap:wrap;gap:16px">
+        <sc-for list="{{ txSummary }}" as="s" hint-placeholder-count="3">
+          <div style="flex:1 1 200px;padding:20px 22px;border-radius:20px;background:var(--card,#fff)"><div style="font-size:13px;color:var(--muted,#6b6d66)">{{ s.label }}</div><div style="font-size:26px;font-weight:600;letter-spacing:-.03em;margin-top:6px;color:{{ s.color }}">{{ s.value }}</div></div>
+        </sc-for>
+      </section>
+      <section style="padding:24px;border-radius:24px;background:var(--card,#fff);padding:0;overflow:hidden">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--line,#f0f0eb)">
+          <div style="display:flex;padding:4px;border-radius:999px;background:var(--soft,#eff0f7);font-size:13px;font-weight:500">
+            <sc-for list="{{ txFilters }}" as="f" hint-placeholder-count="3"><span style="padding:7px 14px;border-radius:999px;white-space:nowrap;background:{{ f.bg }};color:{{ f.fg }};box-shadow:{{ f.sh }}">{{ f.label }}</span></sc-for>
+          </div>
+          <div style="flex:1"></div>
+          <span style="display:{{ R.wideFlex }};align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line,#e4e4de);font-size:13px;white-space:nowrap">All accounts<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="stroke:var(--muted2,var(--muted2,#8a8c84))" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span>
+          <span style="display:{{ R.wideFlex }};align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line,#e4e4de);font-size:13px;white-space:nowrap">All categories<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="stroke:var(--muted2,var(--muted2,#8a8c84))" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span>
+          <span style="display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line,#e4e4de);font-size:13px;white-space:nowrap">November 2026<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="stroke:var(--muted2,var(--muted2,#8a8c84))" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span>
+        </div>
+        <sc-for list="{{ txGroups }}" as="g" hint-placeholder-count="4">
+          <div>
+            <div style="display:flex;justify-content:space-between;padding:12px 20px;background:var(--soft,#fafafc);font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted2,#8a8c84)"><span>{{ g.day }}</span><span>{{ g.total }}</span></div>
+            <sc-for list="{{ g.rows }}" as="t" hint-placeholder-count="2">
+              <div style="display:grid;grid-template-columns:{{ R.txCols }};align-items:center;gap:14px;padding:12px {{ R.rowPad }};border-top:1px solid var(--line,#f4f4f0)" style-hover="background:var(--soft,#fafafc)">
+                <div style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:600;font-size:14px;background:{{ t.bg }};color:{{ t.fg }}">{{ t.initial }}</div>
+                <div style="min-width:0"><div style="font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.name }}</div><div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.who }}</div></div>
+                <span style="display:{{ R.wide }};font-size:13px;color:var(--text2,#4a4c45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.cat }}</span>
+                <span style="display:{{ R.wide }}"><span style="font-size:11px;font-weight:500;padding:3px 9px;border-radius:999px;white-space:nowrap;background:{{ t.tagBg }};color:{{ t.tagFg }}">{{ t.tag }}</span></span>
+                <span style="font-family:'Geist Mono',monospace;font-size:14px;font-weight:500;text-align:right;color:{{ t.amtColor }}">{{ t.amount }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-for>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-top:1px solid var(--line,#f0f0eb);font-size:13px;color:var(--muted,#6b6d66)"><span>Showing 11 of 148</span><span style="padding:8px 14px;border-radius:999px;border:1px solid var(--line,#e4e4de);color:var(--text,#0e0f0c)">Load more</span></div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ pg.budgets }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:8px 0 4px"><div><div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2,#8a8c84)">{{ wsName }}</div><h1 style="font-size:clamp(28px,4.2cqi,40px);font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:8px 0 0">{{ budgetTitle }}</h1></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:var(--card,#fff);border:1px solid var(--line,#e4e4de);font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer" style-hover="border-color:var(--text,#0e0f0c)">Monthly<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="stroke:var(--muted2,var(--muted2,#8a8c84))" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span><button style="display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--panel,#0e0f0c);color:#fff;font:inherit;font-size:14px;font-weight:500;cursor:pointer" style-hover="background:#2a2c26"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d4f25a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>New budget</button></div></div>
+      <section style="display:flex;flex-wrap:wrap;gap:16px">
+        <div style="flex:2 1 420px;padding:28px;border-radius:24px;background:var(--panel,#0e0f0c);color:#fff;display:flex;flex-direction:column;gap:18px">
+          <div style="font-size:14px;color:#a3a59c">{{ bTotal.label }}</div>
+          <div style="font-size:clamp(36px,5cqi,52px);font-weight:600;letter-spacing:-.04em;line-height:1">{{ bTotal.spent }} <span style="color:var(--muted,#6b6d66);font-size:.55em;letter-spacing:-.02em">of {{ bTotal.limit }}</span></div>
+          <div style="display:flex;height:10px;border-radius:999px;background:#24261f;overflow:hidden"><div style="background:#d4f25a;width:{{ bTotal.pct }}"></div><div style="background:#6f7d34;width:{{ bTotal.cpct }}"></div></div>
+          <div style="font-size:13px;color:#a3a59c">{{ bTotal.note }}</div>
+        </div>
+        <div style="flex:1 1 260px;padding:24px;border-radius:24px;background:var(--card,#fff);display:flex;flex-direction:column;gap:12px">
+          <h2 style="font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0">Alert thresholds</h2>
+          <div style="font-size:13px;color:var(--muted,#6b6d66);line-height:1.5">One in-app alert per budget, threshold and period — never repeated.</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto"><span style="padding:8px 14px;border-radius:999px;background:#fff3d6;color:#7a4f00;font-size:13px;font-weight:500">80% warning</span><span style="padding:8px 14px;border-radius:999px;background:#fff0eb;color:#c2381a;font-size:13px;font-weight:500">100% reached</span></div>
+        </div>
+      </section>
+      <section style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px">
+        <sc-for list="{{ budgetCards }}" as="b" hint-placeholder-count="6">
+          <div style="padding:24px;border-radius:24px;background:var(--card,#fff);display:flex;flex-direction:column;gap:16px">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div><div style="font-size:15px;font-weight:600">{{ b.name }}</div><div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:2px">{{ b.period }}</div></div><span style="font-size:11px;font-weight:500;padding:3px 9px;border-radius:999px;white-space:nowrap;background:{{ b.tagBg }};color:{{ b.tagFg }}">{{ b.tag }}</span></div>
+            <div style="display:flex;align-items:center;gap:18px">
+              <div style="position:relative;width:96px;height:96px;flex-shrink:0">
+                <svg width="96" height="96" viewBox="0 0 42 42" style="transform:rotate(-90deg)"><circle cx="21" cy="21" r="15.915" fill="none" style="stroke:var(--track,var(--track,#eeeee9))" stroke-width="5"></circle><circle cx="21" cy="21" r="15.915" fill="none" style="stroke:{{ b.ring }}" stroke-width="5" stroke-linecap="round" stroke-dasharray="{{ b.dash }}"></circle></svg>
+                <div style="position:absolute;inset:0;display:grid;place-items:center;font-family:'Geist Mono',monospace;font-size:14px;font-weight:500">{{ b.pctLabel }}</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+                <div style="font-size:22px;font-weight:600;letter-spacing:-.03em">{{ b.spent }}</div>
+                <div style="font-size:13px;color:var(--muted,#6b6d66)">of {{ b.limit }}</div>
+                <div style="font-size:13px;font-weight:500;color:{{ b.leftColor }}">{{ b.left }}</div>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ pg.accounts }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:8px 0 4px"><div><div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2,#8a8c84)">{{ wsName }}</div><h1 style="font-size:clamp(28px,4.2cqi,40px);font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:8px 0 0">Accounts</h1></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button style="display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--panel,#0e0f0c);color:#fff;font:inherit;font-size:14px;font-weight:500;cursor:pointer" style-hover="background:#2a2c26"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d4f25a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>Add account</button></div></div>
+      <section style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">
+        <sc-for list="{{ accountCards }}" as="a" hint-placeholder-count="3">
+          <div style="position:relative;overflow:hidden;padding:24px;border-radius:24px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;background:{{ a.bg }};color:{{ a.fg }}">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;position:relative;z-index:1"><div><div style="font-size:15px;font-weight:600">{{ a.name }}</div><div style="font-size:12px;margin-top:2px;opacity:.7">{{ a.type }}</div></div><sc-if value="{{ a.isDefault }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:#d4f25a;color:#0e0f0c">Default</span></sc-if></div>
+            <div style="position:relative;z-index:1"><div style="font-size:34px;font-weight:600;letter-spacing:-.035em">{{ a.balance }}</div><div style="font-size:12px;margin-top:4px;opacity:.7">{{ a.meta }}</div></div>
+            <svg viewBox="0 0 300 80" preserveAspectRatio="none" style="position:absolute;left:0;right:0;bottom:0;width:100%;height:80px"><path d="{{ a.path }}" fill="none" stroke="{{ a.line }}" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg>
+          </div>
+        </sc-for>
+        <div style="min-height:220px;border-radius:24px;border:1.5px dashed var(--line2,#c9cbd9);display:grid;place-items:center;text-align:center;color:var(--muted,#6b6d66);font-size:14px;padding:24px"><div><div style="width:44px;height:44px;border-radius:50%;background:var(--card,#fff);display:grid;place-items:center;margin:0 auto 10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></div>Add a savings, cash<br>or credit card account</div></div>
+      </section>
+      <div style="font-size:13px;color:var(--muted,#6b6d66)">Balances are calculated from approved transactions — never typed in.</div>
+    </sc-if>
+
+    <sc-if value="{{ pg.categories }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:8px 0 4px"><div><div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2,#8a8c84)">{{ wsName }}</div><h1 style="font-size:clamp(28px,4.2cqi,40px);font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:8px 0 0">Categories</h1></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button style="display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--panel,#0e0f0c);color:#fff;font:inherit;font-size:14px;font-weight:500;cursor:pointer" style-hover="background:#2a2c26"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d4f25a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>New category</button></div></div>
+      <section style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+        <sc-for list="{{ catGroups }}" as="g" hint-placeholder-count="2">
+          <div style="flex:1 1 360px;padding:24px;border-radius:24px;background:var(--card,#fff)">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0">{{ g.title }}</h2><span style="font-size:12px;color:var(--muted2,#8a8c84)">{{ g.count }}</span></div>
+            <sc-for list="{{ g.rows }}" as="c" hint-placeholder-count="5">
+              <div style="display:grid;grid-template-columns:36px minmax(0,1fr) auto auto;align-items:center;gap:14px;padding:11px 0;border-top:1px solid var(--line,#f0f0eb)">
+                <span style="width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:{{ c.soft }}"><span style="width:12px;height:12px;border-radius:50%;background:{{ c.color }}"></span></span>
+                <div style="min-width:0"><div style="font-size:14px;font-weight:500">{{ c.name }}</div><div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:2px">{{ c.count }}</div></div>
+                <span><sc-if value="{{ c.hasBudget }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:500;padding:3px 9px;border-radius:999px;background:var(--soft,#eff0f7);color:#3b3fa8;white-space:nowrap">Budget</span></sc-if></span>
+                <span style="font-family:'Geist Mono',monospace;font-size:13px;min-width:86px;text-align:right">{{ c.amount }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-for>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ pg.reports }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:8px 0 4px"><div><div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2,#8a8c84)">{{ wsName }}</div><h1 style="font-size:clamp(28px,4.2cqi,40px);font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:8px 0 0">Reports</h1></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:var(--card,#fff);border:1px solid var(--line,#e4e4de);font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer" style-hover="border-color:var(--text,#0e0f0c)">01/11/2026 – 30/11/2026<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="stroke:var(--muted2,var(--muted2,#8a8c84))" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span><span style="display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:var(--card,#fff);border:1px solid var(--line,#e4e4de);font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer" style-hover="border-color:var(--text,#0e0f0c)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>CSV</span><span style="display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:var(--card,#fff);border:1px solid var(--line,#e4e4de);font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer" style-hover="border-color:var(--text,#0e0f0c)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>PDF</span></div></div>
+      <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+        <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+          <div style="padding:20px 22px;border-radius:20px;background:var(--card,#fff)"><div style="font-size:13px;color:var(--muted,#6b6d66)">{{ k.label }}</div><div style="font-size:28px;font-weight:600;letter-spacing:-.03em;margin-top:6px">{{ k.value }}</div><div style="font-size:12px;margin-top:4px;color:{{ k.noteColor }}">{{ k.note }}</div></div>
+        </sc-for>
+      </section>
+      <section style="padding:24px;border-radius:24px;background:var(--card,#fff)">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0">{{ incomeLabel }} vs spending · last 12 months</h2>
+          <div style="display:flex;gap:16px;font-size:12px;color:var(--muted,#6b6d66)"><span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:2px;background:var(--ink,#0e0f0c)"></span>{{ incomeLabel }}</span><span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:2px;background:#9aa0ff"></span>Spent</span></div></div>
+        <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:{{ R.yearGap }};align-items:end;height:220px;margin-top:20px;background:repeating-linear-gradient(to top,var(--track,#eeeee9) 0 1px,transparent 1px 55px)">
+          <sc-for list="{{ year }}" as="m" hint-placeholder-count="12">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:10px;height:100%;justify-content:flex-end">
+              <div style="display:flex;gap:3px;align-items:flex-end;height:190px;width:100%;justify-content:center"><div style="flex:1;max-width:12px;border-radius:5px 5px 2px 2px;background:var(--ink,#0e0f0c);height:{{ m.inc }}"></div><div style="flex:1;max-width:12px;border-radius:5px 5px 2px 2px;background:#9aa0ff;height:{{ m.out }}"></div></div>
+              <span style="font-family:'Geist Mono',monospace;font-size:10px;color:var(--muted2,#8a8c84)">{{ m.label }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+      <section style="padding:24px;border-radius:24px;background:var(--card,#fff)">
+        <div style="margin-bottom:8px"><h2 style="font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0">By category</h2></div>
+        <div style="display:grid;grid-template-columns:{{ R.repCols }};gap:14px;padding:10px 0;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted2,#8a8c84)"><span>Category</span><span style="text-align:right">November</span><span style="text-align:right;display:{{ R.wide }}">October</span><span style="text-align:right">Change</span></div>
+        <sc-for list="{{ reportRows }}" as="r" hint-placeholder-count="6">
+          <div style="display:grid;grid-template-columns:{{ R.repCols }};gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line,#f0f0eb);font-size:14px">
+            <span style="display:flex;align-items:center;gap:10px;min-width:0"><span style="width:10px;height:10px;border-radius:3px;flex-shrink:0;background:{{ r.color }}"></span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span></span>
+            <span style="font-family:'Geist Mono',monospace;text-align:right">{{ r.now }}</span>
+            <span style="font-family:'Geist Mono',monospace;text-align:right;color:var(--muted2,#8a8c84);display:{{ R.wide }}">{{ r.prev }}</span>
+            <span style="text-align:right"><span style="font-family:'Geist Mono',monospace;font-size:12px;padding:3px 8px;border-radius:999px;background:{{ r.chBg }};color:{{ r.chFg }}">{{ r.change }}</span></span>
+          </div>
+        </sc-for>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ pg.approvals }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:8px 0 4px"><div><div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2,#8a8c84)">{{ wsName }}</div><h1 style="font-size:clamp(28px,4.2cqi,40px);font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:8px 0 0">Approvals</h1></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><div style="display:flex;padding:4px;border-radius:999px;background:var(--seg,#dfe1f0);font-size:13px;font-weight:500"><span style="padding:7px 14px;border-radius:999px;background:var(--card,#fff);box-shadow:0 1px 2px rgba(14,15,12,.08);white-space:nowrap">Awaiting me · {{ approvalCount }}</span><span style="padding:7px 14px;border-radius:999px;color:var(--muted,#6b6d66)">Returned</span><span style="padding:7px 14px;border-radius:999px;color:var(--muted,#6b6d66)">History</span></div></div></div>
+      <section style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+        <div style="flex:1 1 340px;min-width:0;padding:10px;border-radius:24px;background:var(--card,#fff);display:flex;flex-direction:column;gap:4px">
+          <sc-for list="{{ queueSel }}" as="q" hint-placeholder-count="4">
+            <div onClick="{{ q.onClick }}" style="display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px;border-radius:16px;cursor:pointer;background:{{ q.bg }}">
+              <div style="width:40px;height:40px;border-radius:50%;background:var(--soft,#eff0f7);display:grid;place-items:center;font-size:13px;font-weight:600">{{ q.initials }}</div>
+              <div style="min-width:0"><div style="font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ q.title }}</div><div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:2px">{{ q.person }}</div></div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><span style="font-family:'Geist Mono',monospace;font-size:14px;font-weight:500">{{ q.amount }}</span><span style="font-size:11px;font-weight:500;padding:2px 8px;border-radius:999px;white-space:nowrap;background:{{ q.tagBg }};color:{{ q.tagFg }}">{{ q.waiting }}</span></div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="flex:2 1 480px;min-width:0;padding:24px;border-radius:24px;background:var(--card,#fff);display:flex;flex-direction:column;gap:22px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap">
+            <div><div style="font-size:13px;color:var(--muted,#6b6d66)">{{ cur.person }} · submitted {{ cur.date }}</div><div style="font-size:24px;font-weight:600;letter-spacing:-.025em;margin-top:6px">{{ cur.title }}</div></div>
+            <div style="font-size:32px;font-weight:600;letter-spacing:-.035em">{{ cur.amount }}</div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px">
+            <sc-for list="{{ cur.facts }}" as="f" hint-placeholder-count="4"><div style="padding:12px 14px;border-radius:14px;background:var(--soft,#f6f6fa)"><div style="font-size:12px;color:var(--muted2,#8a8c84)">{{ f.k }}</div><div style="font-size:14px;font-weight:500;margin-top:3px">{{ f.v }}</div></div></sc-for>
+          </div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap">
+            <div style="flex:1 1 180px;min-height:200px;border-radius:16px;background:repeating-linear-gradient(135deg,var(--soft,#f1f2f8) 0 10px,var(--seg,#e9eaf3) 10px 20px);display:grid;place-items:center;text-align:center;font-family:'Geist Mono',monospace;font-size:12px;color:var(--muted,#6b6d66)">{{ cur.receipt }}<br>Signed link · expires in 10 min</div>
+            <div style="flex:1 1 220px;display:flex;flex-direction:column">
+              <div style="font-size:13px;font-weight:600;margin-bottom:12px">Timeline</div>
+              <sc-for list="{{ cur.timeline }}" as="s" hint-placeholder-count="3">
+                <div style="display:flex;gap:12px">
+                  <div style="display:flex;flex-direction:column;align-items:center"><span style="width:12px;height:12px;border-radius:50%;margin-top:3px;background:{{ s.dot }}"></span><span style="flex:1;width:2px;background:var(--track,#eeeee9);min-height:24px"></span></div>
+                  <div style="padding-bottom:14px"><div style="font-size:14px;font-weight:500">{{ s.label }}</div><div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:2px">{{ s.sub }}</div></div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <sc-if value="{{ isFinance }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:500;color:var(--text2,#4a4c45)">Pay from (Company-paid only)</span><div style="height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#e4e4de);background:var(--card,#fff);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;white-space:nowrap;overflow:hidden"><span>Business current · £61,402.10</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="stroke:var(--muted2,var(--muted2,#8a8c84))" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></div></div></sc-if>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding-top:16px;border-top:1px solid var(--line,#f0f0eb)">
+            <span style="height:44px;padding:0 18px;border-radius:999px;display:flex;align-items:center;font-size:14px;font-weight:500;color:#c2381a;cursor:pointer" style-hover="background:#fff0eb">Reject</span>
+            <span style="height:44px;padding:0 18px;border-radius:999px;display:flex;align-items:center;font-size:14px;font-weight:500;border:1px solid var(--line,#e4e4de);cursor:pointer" style-hover="border-color:var(--text,#0e0f0c)">Return with note</span>
+            <span style="height:44px;padding:0 22px;border-radius:999px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;background:#d4f25a;color:#0e0f0c;cursor:pointer" style-hover="background:#c5e645"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>{{ approveLabel }}</span>
+          </div>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ pg.members }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:8px 0 4px"><div><div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2,#8a8c84)">{{ wsName }}</div><h1 style="font-size:clamp(28px,4.2cqi,40px);font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:8px 0 0">Members</h1></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button style="display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--panel,#0e0f0c);color:#fff;font:inherit;font-size:14px;font-weight:500;cursor:pointer" style-hover="background:#2a2c26"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d4f25a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>Invite people</button></div></div>
+      <section style="padding:24px;border-radius:24px;background:var(--card,#fff);padding:0;overflow:hidden">
+        <div style="display:{{ R.wideGrid }};grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 90px;gap:14px;padding:14px 20px;background:var(--soft,#fafafc);font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted2,#8a8c84)"><span>Person</span><span>Role</span><span>Line manager</span><span>Cost centre</span><span>Status</span></div>
+        <sc-for list="{{ people }}" as="p" hint-placeholder-count="7">
+          <div style="display:grid;grid-template-columns:{{ R.memCols }};gap:14px;align-items:center;padding:12px {{ R.rowPad }};border-top:1px solid var(--line,#f4f4f0);font-size:14px">
+            <div style="display:flex;align-items:center;gap:12px;min-width:0"><span style="width:36px;height:36px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-size:12px;font-weight:600;background:{{ p.avBg }}">{{ p.initials }}</span><div style="min-width:0"><div style="font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</div><div style="font-size:12px;color:var(--muted2,#8a8c84);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.email }}</div></div></div>
+            <span><span style="font-size:12px;font-weight:500;padding:3px 9px;border-radius:999px;white-space:nowrap;background:{{ p.roleBg }};color:{{ p.roleFg }}">{{ p.role }}</span></span>
+            <span style="display:{{ R.wide }};color:var(--text2,#4a4c45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.lm }}</span>
+            <span style="display:{{ R.wide }};color:var(--text2,#4a4c45)">{{ p.cc }}</span>
+            <span style="display:{{ R.wideFlex }};align-items:center;gap:6px;font-size:13px;color:var(--text2,#4a4c45)"><span style="width:7px;height:7px;border-radius:50%;background:{{ p.dot }}"></span>{{ p.status }}</span>
+          </div>
+        </sc-for>
+      </section>
+      <div style="font-size:13px;color:var(--muted,#6b6d66)">People without a line manager send claims straight to Finance.</div>
+    </sc-if>
+
+    <sc-if value="{{ pg.settings }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:8px 0 4px"><div><div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2,#8a8c84)">{{ wsName }}</div><h1 style="font-size:clamp(28px,4.2cqi,40px);font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:8px 0 0">Settings</h1></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="display:flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;background:var(--panel,#0e0f0c);color:#fff;font-size:14px;font-weight:500">Save changes</span></div></div>
+      <section style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+        <div style="flex:1 1 420px;display:flex;flex-direction:column;gap:16px;min-width:0">
+          <div style="padding:24px;border-radius:24px;background:var(--card,#fff);display:flex;flex-direction:column;gap:16px">
+            <h2 style="font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0">Profile</h2>
+            <div style="display:flex;align-items:center;gap:14px"><span style="width:56px;height:56px;border-radius:50%;background:#d4f25a;color:#0e0f0c;display:grid;place-items:center;font-size:18px;font-weight:600">{{ userInitials }}</span><span style="padding:8px 14px;border-radius:999px;border:1px solid var(--line,#e4e4de);font-size:13px;font-weight:500;white-space:nowrap">Upload photo</span></div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px"><div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:500;color:var(--text2,#4a4c45)">Name</span><div style="height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#e4e4de);background:var(--card,#fff);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;white-space:nowrap;overflow:hidden"><span>{{ fullName }}</span></div></div><div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:500;color:var(--text2,#4a4c45)">Email</span><div style="height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#e4e4de);background:var(--card,#fff);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;white-space:nowrap;overflow:hidden"><span>{{ email }}</span></div></div></div>
+            <sc-if value="{{ demo }}" hint-placeholder-val="{{ false }}"><div style="padding:10px 14px;border-radius:12px;background:#fff3d6;color:#7a4f00;font-size:13px">Email and password can't be changed in the demo.</div></sc-if>
+            <sc-if value="{{ notDemo }}" hint-placeholder-val="{{ true }}"><div style="display:flex;gap:8px"><span style="padding:9px 16px;border-radius:999px;border:1px solid var(--line,#e4e4de);font-size:13px;font-weight:500;white-space:nowrap">Change password</span></div></sc-if>
+          </div>
+          <div style="padding:24px;border-radius:24px;background:var(--card,#fff);display:flex;flex-direction:column;gap:16px">
+            <h2 style="font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0">Workspace</h2>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px"><div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:500;color:var(--text2,#4a4c45)">Workspace name</span><div style="height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#e4e4de);background:var(--card,#fff);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;white-space:nowrap;overflow:hidden"><span>{{ wsName }}</span></div></div><div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:500;color:var(--text2,#4a4c45)">Currency</span><div style="height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#e4e4de);background:var(--card,#fff);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;white-space:nowrap;overflow:hidden"><span>GBP — £</span><span style="font-size:11px;color:var(--muted2,#8a8c84)">Fixed</span></div></div><div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:500;color:var(--text2,#4a4c45)">Timezone</span><div style="height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#e4e4de);background:var(--card,#fff);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;white-space:nowrap;overflow:hidden"><span>Europe/London</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="stroke:var(--muted2,var(--muted2,#8a8c84))" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></div></div><div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:500;color:var(--text2,#4a4c45)">Date format</span><div style="height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#e4e4de);background:var(--card,#fff);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;white-space:nowrap;overflow:hidden"><span>DD/MM/YYYY</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="stroke:var(--muted2,var(--muted2,#8a8c84))" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></div></div><div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:500;color:var(--text2,#4a4c45)">Week starts on</span><div style="height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#e4e4de);background:var(--card,#fff);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;white-space:nowrap;overflow:hidden"><span>Monday</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="stroke:var(--muted2,var(--muted2,#8a8c84))" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></div></div><div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:500;color:var(--text2,#4a4c45)">Month starts on</span><div style="height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#e4e4de);background:var(--card,#fff);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;white-space:nowrap;overflow:hidden"><span>1st</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="stroke:var(--muted2,var(--muted2,#8a8c84))" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></div></div></div>
+          </div>
+        </div>
+        <div style="flex:1 1 340px;display:flex;flex-direction:column;gap:16px;min-width:0">
+          <sc-if value="{{ isCompany }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:24px;border-radius:24px;background:var(--card,#fff)">
+              <h2 style="font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0">Approval rules</h2>
+              <div style="display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line,#f0f0eb);margin-top:12px"><div style="flex:1"><div style="font-size:14px;font-weight:500">Receipt required above</div><div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:2px">Smaller claims can skip a receipt</div></div><span style="height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#e4e4de);display:flex;align-items:center;font-family:'Geist Mono',monospace;font-size:14px">£25.00</span></div>
+              <div style="display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line,#f0f0eb)"><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:500">Auto-approve small claims</div><div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:2px">Off — every claim gets reviewed</div></div><span style="width:40px;height:24px;border-radius:999px;padding:3px;flex-shrink:0;display:flex;background:var(--line,#e4e4de);justify-content:flex-start"><span style="width:18px;height:18px;border-radius:50%;background:var(--card,#fff)"></span></span></div>
+              <div style="display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line,#f0f0eb)"><div style="flex:1"><div style="font-size:14px;font-weight:500">Remind approvers after</div><div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:2px">Working days</div></div><span style="height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#e4e4de);display:flex;align-items:center;font-family:'Geist Mono',monospace;font-size:14px">3 days</span></div>
+            </div>
+          </sc-if>
+          <div style="padding:24px;border-radius:24px;background:var(--card,#fff)">
+            <div style="margin-bottom:12px"><h2 style="font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0">Notifications</h2></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line,#f0f0eb)"><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:500">Budget alerts</div><div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:2px">At 80% and 100% of each budget</div></div><span style="width:40px;height:24px;border-radius:999px;padding:3px;flex-shrink:0;display:flex;background:var(--ink,#0e0f0c);justify-content:flex-end"><span style="width:18px;height:18px;border-radius:50%;background:#d4f25a;color:#0e0f0c"></span></span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line,#f0f0eb)"><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:500">Income alerts</div><div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:2px">At 90% and 100% of expected income</div></div><span style="width:40px;height:24px;border-radius:999px;padding:3px;flex-shrink:0;display:flex;background:var(--ink,#0e0f0c);justify-content:flex-end"><span style="width:18px;height:18px;border-radius:50%;background:#d4f25a;color:#0e0f0c"></span></span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line,#f0f0eb)"><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:500">Upcoming bills</div><div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:2px">A heads-up before recurring payments</div></div><span style="width:40px;height:24px;border-radius:999px;padding:3px;flex-shrink:0;display:flex;background:var(--ink,#0e0f0c);justify-content:flex-end"><span style="width:18px;height:18px;border-radius:50%;background:#d4f25a;color:#0e0f0c"></span></span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line,#f0f0eb)"><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:500">Weekly summary email</div><div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:2px">Every Monday morning</div></div><span style="width:40px;height:24px;border-radius:999px;padding:3px;flex-shrink:0;display:flex;background:var(--line,#e4e4de);justify-content:flex-start"><span style="width:18px;height:18px;border-radius:50%;background:var(--card,#fff)"></span></span></div>
+          </div>
+          <div style="padding:24px;border-radius:24px;border:1.5px solid #ffd9cf;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+            <div style="flex:1;min-width:180px"><div style="font-size:15px;font-weight:600;color:#c2381a">Delete workspace</div><div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:2px">Removes all accounts, transactions and budgets.</div></div>
+            <span style="padding:9px 16px;border-radius:999px;background:#fff0eb;color:#c2381a;font-size:13px;font-weight:500;opacity:{{ dangerOpacity }}">Delete…</span>
+          </div>
+        </div>
+      </section>
+    </sc-if>
+
+
+    <sc-if value="{{ pg.recurring }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:8px 0 4px"><div><div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2,#8a8c84)">{{ wsName }}</div><h1 style="font-size:clamp(28px,4.2cqi,40px);font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:8px 0 0">Recurring</h1></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:var(--panel,#0e0f0c);color:#fff;font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d4f25a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>New rule</span></div></div>
+      <section style="display:flex;flex-wrap:wrap;gap:16px"><sc-for list="{{ recStats }}" as="s" hint-placeholder-count="3"><div style="flex:1 1 200px;padding:20px 22px;border-radius:20px;background:var(--card,#fff)"><div style="font-size:13px;color:var(--muted,#6b6d66)">{{ s.label }}</div><div style="font-size:26px;font-weight:600;letter-spacing:-.03em;margin-top:6px;color:{{ s.color }}">{{ s.value }}</div><div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:4px">{{ s.note }}</div></div></sc-for></section>
+      <section style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+        <div style="flex:2 1 520px;min-width:0;padding:24px;border-radius:24px;background:var(--card,#fff);padding:8px 0">
+          <sc-for list="{{ recRules }}" as="r" hint-placeholder-count="6">
+            <div style="display:flex;align-items:center;gap:14px;padding:14px 20px;border-top:{{ r.border }};opacity:{{ r.op }}">
+              <div style="width:44px;flex-shrink:0;text-align:center;padding:6px 0;border-radius:12px;background:var(--soft,#f1f2f8);line-height:1.1"><div style="font-size:16px;font-weight:600">{{ r.day }}</div><div style="font-family:'Geist Mono',monospace;font-size:10px;color:var(--muted2,#8a8c84)">{{ r.mon }}</div></div>
+              <div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</div><div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.sub }}</div></div>
+              <span style="display:{{ R.wide }};font-size:11px;font-weight:500;padding:3px 9px;border-radius:999px;white-space:nowrap;background:var(--soft,#f1f2f8);color:var(--text2,#4a4c45)">{{ r.freq }}</span>
+              <span style="font-family:'Geist Mono',monospace;font-size:14px;font-weight:500;min-width:84px;text-align:right;color:{{ r.amtColor }}">{{ r.amount }}</span>
+              <span onClick="{{ r.toggle }}" style="width:40px;height:24px;border-radius:999px;padding:3px;flex-shrink:0;display:flex;cursor:pointer;background:{{ r.togBg }};justify-content:{{ r.togJ }}"><span style="width:18px;height:18px;border-radius:50%;background:{{ r.knob }}"></span></span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="flex:1 1 280px;min-width:0;padding:24px;border-radius:24px;background:var(--card,#fff);display:flex;flex-direction:column;gap:16px">
+          <h2 style="font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0">Next 30 days</h2>
+          <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px">
+            <sc-for list="{{ recCal }}" as="c" hint-placeholder-count="35"><div style="aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font-size:12px;font-family:'Geist Mono',monospace;background:{{ c.bg }};color:{{ c.fg }};font-weight:{{ c.w }}">{{ c.d }}</div></sc-for>
+          </div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted,#6b6d66)"><span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:var(--ink,#0e0f0c)"></span>Payment due</span><span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:#d4f25a"></span>Income</span></div>
+          <div style="font-size:13px;color:var(--muted,#6b6d66);line-height:1.5;padding-top:12px;border-top:1px solid var(--line,#e4e4de)">The daily job creates each transaction on its due date. Paused rules are skipped.</div>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ pg.reimbursements }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:8px 0 4px"><div><div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2,#8a8c84)">{{ wsName }}</div><h1 style="font-size:clamp(28px,4.2cqi,40px);font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:8px 0 0">{{ reimbTitle }}</h1></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><sc-if value="{{ seesMoney }}" hint-placeholder-val="{{ true }}"><span style="display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:var(--card,#fff);border:1px solid var(--line,#e4e4de);font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>Payroll CSV</span></sc-if></div></div>
+      <section style="display:flex;flex-wrap:wrap;gap:16px">
+        <div style="flex:2 1 420px;position:relative;overflow:hidden;padding:28px;border-radius:24px;background:var(--panel,#0e0f0c);color:#fff;display:flex;flex-direction:column;gap:18px">
+          <div style="position:absolute;right:-70px;top:-90px;width:260px;height:260px;border-radius:50%;border:44px solid #1d1f26"></div>
+          <div style="position:relative;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span style="font-size:14px;color:#a3a59c">{{ batch.label }}</span><span style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#d4f25a;color:#0e0f0c">{{ batch.chip }}</span></div>
+          <div style="position:relative;font-size:clamp(40px,6cqi,56px);font-weight:600;letter-spacing:-.045em;line-height:1">{{ batch.whole }}<span style="color:#6b6d66">{{ batch.pence }}</span></div>
+          <div style="position:relative;font-size:13px;color:#a3a59c">{{ batch.note }}</div>
+          <sc-if value="{{ seesMoney }}" hint-placeholder-val="{{ true }}"><div style="position:relative;display:flex;gap:8px;flex-wrap:wrap"><span onClick="{{ markPaid }}" style="height:44px;padding:0 20px;border-radius:999px;background:#d4f25a;color:#0e0f0c;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>{{ batch.cta }}</span></div></sc-if>
+        </div>
+        <div style="flex:1 1 260px;display:flex;flex-direction:column;gap:16px"><sc-for list="{{ reimbStats }}" as="s" hint-placeholder-count="3"><div style="flex:1 1 auto;padding:20px 22px;border-radius:20px;background:var(--card,#fff)"><div style="font-size:13px;color:var(--muted,#6b6d66)">{{ s.label }}</div><div style="font-size:26px;font-weight:600;letter-spacing:-.03em;margin-top:6px;color:{{ s.color }}">{{ s.value }}</div><div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:4px">{{ s.note }}</div></div></sc-for></div>
+      </section>
+      <section style="padding:24px;border-radius:24px;background:var(--card,#fff);padding:0;overflow:hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line,#e4e4de)"><h2 style="font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0">{{ reimbListTitle }}</h2><span style="font-size:12px;color:var(--muted2,#8a8c84)">{{ reimbListSub }}</span></div>
+        <sc-for list="{{ reimbRows }}" as="r" hint-placeholder-count="6">
+          <div style="display:grid;grid-template-columns:{{ R.reimbCols }};align-items:center;gap:14px;padding:12px {{ R.rowPad }};border-top:1px solid var(--line,#e4e4de)">
+            <span style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;background:var(--soft,#f1f2f8)">{{ r.initials }}</span>
+            <div style="min-width:0"><div style="font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.title }}</div><div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.sub }}</div></div>
+            <span style="display:{{ R.wide }};font-size:13px;color:var(--text2,#4a4c45);white-space:nowrap">{{ r.claims }}</span>
+            <span style="display:{{ R.wide }}"><span style="font-size:11px;font-weight:500;padding:3px 9px;border-radius:999px;white-space:nowrap;background:{{ r.tagBg }};color:{{ r.tagFg }}">{{ r.tag }}</span></span>
+            <span style="font-family:'Geist Mono',monospace;font-size:14px;font-weight:500;text-align:right">{{ r.amount }}</span>
+          </div>
+        </sc-for>
+      </section>
+      <sc-if value="{{ seesMoney }}" hint-placeholder-val="{{ true }}">
+        <section style="padding:24px;border-radius:24px;background:var(--card,#fff)">
+          <div style="margin-bottom:8px"><h2 style="font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0">Past payroll runs</h2></div>
+          <sc-for list="{{ batches }}" as="b" hint-placeholder-count="3">
+            <div style="display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line,#e4e4de);font-size:14px">
+              <span style="width:8px;height:8px;border-radius:50%;background:#5f8f1f;flex-shrink:0"></span>
+              <span style="flex:1;min-width:0;font-weight:500">{{ b.date }}</span>
+              <span style="color:var(--muted,#6b6d66);white-space:nowrap">{{ b.people }}</span>
+              <span style="font-family:'Geist Mono',monospace;min-width:96px;text-align:right">{{ b.amount }}</span>
+            </div>
+          </sc-for>
+        </section>
+      </sc-if>
+    </sc-if>
+
+    <sc-if value="{{ pg.notifications }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:8px 0 4px"><div><div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2,#8a8c84)">{{ wsName }}</div><h1 style="font-size:clamp(28px,4.2cqi,40px);font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:8px 0 0">Notifications</h1></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span onClick="{{ markAllRead }}" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:var(--card,#fff);border:1px solid var(--line,#e4e4de);font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer">Mark all as read</span></div></div>
+      <div style="display:flex;padding:4px;border-radius:999px;background:var(--seg,#dfe1f0);font-size:13px;font-weight:500;overflow-x:auto;max-width:100%"><sc-for list="{{ notifFilters }}" as="f" hint-placeholder-count="4"><span onClick="{{ f.onClick }}" style="padding:7px 14px;border-radius:999px;white-space:nowrap;cursor:pointer;background:{{ f.bg }};color:{{ f.fg }};box-shadow:{{ f.sh }}">{{ f.label }}</span></sc-for></div>
+      <section style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+        <div style="flex:2 1 520px;min-width:0;display:flex;flex-direction:column;gap:16px">
+          <sc-for list="{{ notifGroups }}" as="g" hint-placeholder-count="3">
+            <div style="padding:24px;border-radius:24px;background:var(--card,#fff);padding:8px 0">
+              <div style="padding:12px 20px 6px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted2,#8a8c84)">{{ g.label }}</div>
+              <sc-for list="{{ g.items }}" as="n" hint-placeholder-count="2">
+                <div onClick="{{ n.onClick }}" style="display:flex;align-items:flex-start;gap:14px;padding:14px 20px;cursor:pointer;background:{{ n.bg }}" style-hover="background:var(--soft,#f1f2f8)">
+                  <span style="width:40px;height:40px;border-radius:12px;flex-shrink:0;display:grid;place-items:center;font-size:15px;font-weight:700;background:{{ n.iconBg }};color:{{ n.iconFg }}">{{ n.glyph }}</span>
+                  <div style="flex:1;min-width:0"><div style="font-size:14px;line-height:1.4;font-weight:{{ n.weight }};text-wrap:pretty">{{ n.title }}</div><div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:3px">{{ n.meta }}</div></div>
+                  <sc-if value="{{ n.unread }}" hint-placeholder-val="{{ false }}"><span style="width:9px;height:9px;border-radius:50%;background:#ff5a36;margin-top:6px;flex-shrink:0"></span></sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-for>
+          <sc-if value="{{ notifEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:24px;border-radius:24px;background:var(--card,#fff);text-align:center;color:var(--muted,#6b6d66);font-size:14px;padding:40px">Nothing here yet.</div></sc-if>
+        </div>
+        <div style="flex:1 1 280px;min-width:0;padding:24px;border-radius:24px;background:var(--card,#fff)">
+          <div style="margin-bottom:10px"><h2 style="font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0">Delivery</h2></div>
+          <sc-for list="{{ notifPrefs }}" as="r" hint-placeholder-count="4">
+            <div style="display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line,#e4e4de)"><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:500">{{ r.label }}</div><div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:2px">{{ r.sub }}</div></div><span onClick="{{ r.toggle }}" style="width:40px;height:24px;border-radius:999px;padding:3px;flex-shrink:0;display:flex;cursor:pointer;background:{{ r.togBg }};justify-content:{{ r.togJ }}"><span style="width:18px;height:18px;border-radius:50%;background:{{ r.knob }}"></span></span></div>
+          </sc-for>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ drawer }}" hint-placeholder-val="{{ false }}">
+      <div onClick="{{ closeDrawer }}" style="position:fixed;inset:0;background:rgba(20,21,40,.38);z-index:20"></div>
+      <div style="position:fixed;top:12px;right:12px;bottom:12px;width:min(440px,calc(100vw - 24px));z-index:21;background:var(--card,#fff);border-radius:24px;box-shadow:0 30px 80px rgba(20,21,40,.3);display:flex;flex-direction:column;overflow:auto">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:22px 24px 8px"><h2 style="font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0">{{ addLabel }}</h2><span onClick="{{ closeDrawer }}" style="width:40px;height:40px;border-radius:50%;background:var(--soft,#f1f2f8);display:grid;place-items:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span></div>
+        <div style="padding:8px 24px 24px;display:flex;flex-direction:column;gap:16px;flex:1">
+          <sc-if value="{{ notStaff }}" hint-placeholder-val="{{ true }}"><div style="display:flex;padding:4px;border-radius:999px;background:var(--soft,#eff0f7);font-size:13px;font-weight:500"><span style="flex:1;text-align:center;padding:9px;border-radius:999px;background:var(--card,#fff);box-shadow:0 1px 2px rgba(14,15,12,.08)">Expense</span><span style="flex:1;text-align:center;padding:9px;color:var(--muted,#6b6d66)">Income</span><span style="flex:1;text-align:center;padding:9px;color:var(--muted,#6b6d66)">Transfer</span></div></sc-if>
+          <div style="padding:22px 0 10px;text-align:center"><div style="font-size:12px;color:var(--muted2,#8a8c84)">Amount</div><div style="font-size:56px;font-weight:600;letter-spacing:-.045em;margin-top:4px">£48<span style="color:var(--muted2,#b3b5ac)">.50</span></div></div>
+          <div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:500;color:var(--text2,#4a4c45)">Description</span><div style="height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#e4e4de);background:var(--card,#fff);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;white-space:nowrap;overflow:hidden"><span>{{ draftDesc }}</span></div></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:500;color:var(--text2,#4a4c45)">Date</span><div style="height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#e4e4de);background:var(--card,#fff);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;white-space:nowrap;overflow:hidden"><span>26/11/2026</span></div></div><div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:500;color:var(--text2,#4a4c45)">Category</span><div style="height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#e4e4de);background:var(--card,#fff);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;white-space:nowrap;overflow:hidden"><span>{{ draftCat }}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="stroke:var(--muted2,var(--muted2,#8a8c84))" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></div></div></div>
+          <sc-if value="{{ seesMoney }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:500;color:var(--text2,#4a4c45)">Account</span><div style="height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#e4e4de);background:var(--card,#fff);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;white-space:nowrap;overflow:hidden"><span>{{ draftAcc }}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="stroke:var(--muted2,var(--muted2,#8a8c84))" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></div></div></sc-if>
+          <sc-if value="{{ isStaff }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:500;color:var(--text2,#4a4c45)">Paid by</span><div style="height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#e4e4de);background:var(--card,#fff);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;white-space:nowrap;overflow:hidden"><span>Out of pocket — reimburse me</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="stroke:var(--muted2,var(--muted2,#8a8c84))" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></div></div></sc-if>
+          <div style="padding:18px;border-radius:16px;border:1.5px dashed var(--line2,#c9cbd9);text-align:center;font-size:13px;color:var(--muted,#6b6d66)">Drop a receipt or <span style="color:var(--text,#0e0f0c);font-weight:500;text-decoration:underline">browse</span><div style="font-size:12px;color:var(--muted2,#8a8c84);margin-top:4px">{{ receiptHint }}</div></div>
+          <div style="flex:1"></div>
+          <div style="display:flex;gap:8px"><span onClick="{{ closeDrawer }}" style="flex:1;height:48px;border-radius:999px;border:1px solid var(--line,#e4e4de);display:grid;place-items:center;font-size:14px;font-weight:500;cursor:pointer">{{ secondaryLabel }}</span><span onClick="{{ closeDrawer }}" style="flex:1.4;height:48px;border-radius:999px;background:var(--panel,#0e0f0c);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:500;cursor:pointer">{{ primaryLabel }}</span></div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+      <nav style="position:sticky;bottom:12px;z-index:5;margin-top:8px;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:var(--panel,#0e0f0c);box-shadow:0 12px 32px rgba(14,15,12,.25)">
+        <span onClick="{{ mnav.dashboard.onClick }}" style="flex:1;min-width:0;height:52px;border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;background:{{ mnav.dashboard.bg }};color:{{ mnav.dashboard.fg }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg><span style="font-size:10px;font-weight:500;line-height:1">Home</span></span>
+        <span onClick="{{ mnav.transactions.onClick }}" style="flex:1;min-width:0;height:52px;border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;background:{{ mnav.transactions.bg }};color:{{ mnav.transactions.fg }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg><span style="font-size:10px;font-weight:500;line-height:1">Activity</span></span>
+        <span onClick="{{ openDrawer }}" style="width:52px;height:52px;flex-shrink:0;border-radius:50%;background:#d4f25a;color:#0e0f0c;display:grid;place-items:center;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></span>
+        <span onClick="{{ mnav.budgets.onClick }}" style="flex:1;min-width:0;height:52px;border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;background:{{ mnav.budgets.bg }};color:{{ mnav.budgets.fg }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg><span style="font-size:10px;font-weight:500;line-height:1">Budgets</span></span>
+        <span onClick="{{ mnav.more.onClick }}" style="flex:1;min-width:0;height:52px;border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;background:{{ mnav.more.bg }};color:{{ mnav.more.fg }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg><span style="font-size:10px;font-weight:500;line-height:1">More</span></span>
+      </nav>
+      <sc-if value="{{ moreOpen }}" hint-placeholder-val="{{ false }}">
+        <div onClick="{{ closeMore }}" style="position:fixed;inset:0;z-index:30;background:rgba(10,11,20,.45)"></div>
+        <div style="position:fixed;left:12px;right:12px;bottom:12px;z-index:31;padding:16px;border-radius:28px;background:var(--card,#fff);box-shadow:0 30px 80px rgba(10,11,20,.35);display:flex;flex-direction:column;gap:4px">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 8px 10px"><span style="font-size:15px;font-weight:600">All pages</span><span onClick="{{ closeMore }}" style="font-size:13px;color:var(--muted,#6b6d66);cursor:pointer">Close</span></div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+            <sc-for list="{{ moreItems }}" as="m" hint-placeholder-count="6">
+              <span onClick="{{ m.onClick }}" style="height:72px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:500;cursor:pointer;background:{{ m.bg }};color:{{ m.fg }}">{{ m.label }}<span style="font-size:11px;font-weight:400;color:var(--muted2,#8a8c84)">{{ m.sub }}</span></span>
+            </sc-for>
+          </div>
+          <span onClick="{{ signOut }}" style="margin-top:8px;height:48px;border-radius:999px;border:1px solid var(--line,#e4e4de);display:grid;place-items:center;font-size:14px;font-weight:500;cursor:pointer">Sign out</span>
+        </div>
+      </sc-if>
+    </sc-if>
+  </main>
+  </sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Light&quot;,&quot;Dark&quot;,&quot;Ocean&quot;],&quot;default&quot;:&quot;Dark&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;workspace&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Personal&quot;,&quot;Company&quot;],&quot;default&quot;:&quot;Personal&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;role&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Owner&quot;,&quot;Finance&quot;,&quot;Line manager&quot;,&quot;Member&quot;],&quot;default&quot;:&quot;Finance&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Company&quot;},&quot;demo&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;empty&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;device&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Auto&quot;,&quot;Desktop&quot;,&quot;Tablet&quot;,&quot;Mobile&quot;],&quot;default&quot;:&quot;Auto&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showAlert&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  baseVals() {
+    const P = this.props;
+    const company = ((this.state && this.state.ws) || P.workspace) === 'Company';
+    const role = company ? (P.role || 'Finance') : 'Owner';
+    const dev = P.device || 'Auto'; const vw = (this.state && this.state.vw) || (typeof window !== 'undefined' ? window.innerWidth : 1280); const mode = dev === 'Auto' ? (vw < 720 ? 'Mobile' : vw < 1100 ? 'Tablet' : 'Desktop') : dev; const framed = dev === 'Mobile' || dev === 'Tablet'; const mobile = mode === 'Mobile'; const tablet = mode === 'Tablet';
+    const empty = !!P.empty;
+    const seesMoney = !company || role === 'Owner' || role === 'Finance';
+    const isMember = company && role === 'Member';
+    const isLM = company && role === 'Line manager';
+    const isStaff = isMember || isLM;
+    const isApprover = company && !isMember;
+    const INK = 'var(--ink,#0e0f0c)', LIME = '#d4f25a', HOT = '#ff7a59', COMMIT = '#c3d96a', OFF = 'var(--track,#eeeee9)';
+    const TAG = {
+      Approved: ['#eef8c8', '#4d5c12'], 'With manager': ['#ecedff', '#3b3fa8'], 'With Finance': ['#fff3d6', '#7a4f00'],
+      Returned: ['#fff0eb', '#c2381a'], Draft: ['var(--soft,#f1f1ec)', 'var(--text2,#4a4c45)'], Paid: ['var(--soft,#f1f1ec)', 'var(--text2,#4a4c45)'],
+    };
+    const people = { Owner: ['Amara', 'AO'], Finance: ['Jordan', 'JB'], 'Line manager': ['Priya', 'PS'], Member: ['Tom', 'TE'] };
+    const [first, initials] = company ? people[role] : ['Amara', 'AO'];
+
+    const months = [['JUN',62,48],['JUL',64,58],['AUG',62,71],['SEP',64,52],['OCT',66,60],['NOV',58,47]]
+      .map(([label, i, o], k) => ({ label, inc: i + '%', out: o + '%', color: k === 5 ? LIME : '#e6f3a8' }));
+
+    const mkTicks = (s, l, c = 0) => {
+      const on = Math.round((s / l) * 20), com = Math.round(((s + c) / l) * 20), hot = (s + c) / l >= 0.8;
+      return Array.from({ length: 20 }, (_, i) => i < on ? (hot ? HOT : INK) : i < Math.min(com, 20) ? COMMIT : OFF);
+    };
+    const gbp = n => '£' + n.toLocaleString('en-GB');
+    let budgets;
+    if (!company) budgets = [['Groceries',412,520],['Eating out',210,250],['Transport',96,180],['Subscriptions',58,60]]
+      .map(([name, s, l]) => ({ name, spent: gbp(s), limit: gbp(l), ticks: mkTicks(s, l) }));
+    else {
+      const all = [['Marketing',6800,10000,1120],['Engineering',4210,6000,640],['Sales',2650,3500,380],['Operations',1202,2500,178]];
+      budgets = (isMember ? all.slice(0, 1) : all)
+        .map(([name, s, l, c]) => ({ name, spent: gbp(s), limit: gbp(l), ticks: mkTicks(s, l, c) }));
+    }
+
+    const hero = company
+      ? { label: 'Company balance · 3 accounts', whole: '£84,215', pence: '.40', delta: '+£6,120.00 this month',
+          accounts: [{ name: 'Business current', amount: '£61,402.10' }, { name: 'Company card', amount: '£18,313.30' }, { name: 'Petty cash', amount: '£4,500.00' }] }
+      : { label: 'Total balance', whole: '£12,480', pence: '.52', delta: '+£502.40 this month',
+          accounts: [{ name: 'Main account', amount: '£4,210.18' }, { name: 'Savings', amount: '£8,020.00' }, { name: 'Cash', amount: '£250.34' }] };
+    const stats = company
+      ? [{ label: 'Approved spend', value: '£14,862.00', chip: '74%', chipBg: 'var(--soft,#f1f1ec)', chipFg: 'var(--text2,#4a4c45)', pct: '74%', bar: INK, note: 'of £20,000 across cost centres' },
+         { label: 'Committed', value: '£2,318.40', chip: '11 pending', chipBg: '#eef8c8', chipFg: '#4d5c12', pct: '12%', bar: COMMIT, note: 'Not yet counted against budgets' }]
+      : [{ label: 'Income', value: '£3,850.00', chip: '92%', chipBg: '#eef8c8', chipFg: '#4d5c12', pct: '92%', bar: INK, note: 'of £4,180.00 expected' },
+         { label: 'Spent', value: '£2,164.30', chip: '72%', chipBg: 'var(--soft,#f1f1ec)', chipFg: 'var(--text2,#4a4c45)', pct: '72%', bar: INK, note: 'of £3,000.00 monthly budget' }];
+
+    const banner = company
+      ? (isMember ? { title: 'One claim was returned.', body: 'Add a receipt to "Taxi — Heathrow" (£38.50) and resubmit.' }
+         : isLM ? { title: '2 team claims have waited 3+ working days.', body: 'Reminders have gone out to you.' }
+         : { title: 'Sales is at 87% of its budget,', body: 'including £380.00 committed in pending claims.' })
+      : { title: 'Eating out is at 84%', body: 'of its £250.00 budget, with 2 days left this month.' };
+
+    const qAll = [
+      ['PS','Client dinner — Hawksmoor','Priya Shah','Receipt attached','£186.40','4 days',true,'f'],
+      ['TE','Train to Manchester','Tom Ellis','Marketing','£92.30','4 days',true,'m'],
+      ['LG','Figma — annual seat','Leo Grant','Engineering','£144.00','2 days',false,'f'],
+      ['SK','Brighton SEO ticket','Sara Kim','Marketing','£399.00','Today',false,'m'],
+      ['NA','Team lunch','Nia Adeyemi','Marketing','£64.80','1 day',false,'m'],
+    ];
+    const qFilter = role === 'Finance' ? qAll.filter(q => q[7] === 'f').concat([['RH','Hotel — Leeds','Rob Hale','Sales','£212.00','1 day',false,'f'],['MC','Laptop stand','Mia Cole','Operations','£48.99','Today',false,'f']])
+      : role === 'Line manager' ? qAll.filter(q => q[7] === 'm') : qAll.slice(0, 4);
+    const queue = qFilter.map(([ini, title, person, meta, amount, waiting, late]) => ({
+      initials: ini, title, person, meta, amount, waiting: late ? waiting + ' · overdue' : waiting,
+      tagBg: late ? '#fff0eb' : 'var(--soft,#f1f1ec)', tagFg: late ? '#c2381a' : 'var(--text2,#4a4c45)' }));
+    const approvalCount = role === 'Finance' ? 7 : role === 'Line manager' ? 3 : 11;
+    const queueTitle = role === 'Owner' ? 'Pending approvals' : role === 'Line manager' ? 'Your team, awaiting you' : 'Awaiting Finance approval';
+
+    const track = [
+      { label: 'Submitted', sub: '25/11', bar: INK },
+      { label: 'Line manager', sub: 'Priya · 26/11', bar: INK },
+      { label: 'Finance', sub: 'In review', bar: LIME },
+      { label: 'Paid', sub: 'Payroll 05/12', bar: OFF },
+    ];
+
+    let txns;
+    if (!company) {
+      const tone = { Income: ['#eef8c8','#4d5c12'], 'Eating out': ['#ecedff','#3b3fa8'], Default: ['var(--soft,#f1f1ec)','var(--text2,#4a4c45)'] };
+      txns = [["Sainsbury's",'28/11/2026','Main account','Groceries','−£64.20'],['Salary — Northwind Ltd','27/11/2026','Main account','Income','+£3,850.00'],['Dishoom','26/11/2026','Main account','Eating out','−£48.50'],['TfL','25/11/2026','Cash','Transport','−£12.80'],['Spotify','24/11/2026','Main account','Subscriptions','−£11.99']]
+        .map(([name, date, acc, cat, amount]) => { const [bg, fg] = tone[cat] || tone.Default;
+          return { name, sub: date + ' · ' + acc, amount, tag: cat, tagBg: '#f6f6f2', tagFg: 'var(--text2,#4a4c45)', bg, fg, initial: name[0], amtColor: amount[0] === '+' ? '#5f8f1f' : 'var(--text,#0e0f0c)' }; });
+    } else {
+      const rows = isMember
+        ? [['Client dinner — Hawksmoor','25/11/2026 · Out of pocket','£186.40','With Finance'],['Taxi — Heathrow','24/11/2026 · Out of pocket','£38.50','Returned'],['Train to Bristol','18/11/2026 · Out of pocket','£64.10','Approved'],['Notebook & pens','14/11/2026 · Out of pocket','£12.40','Paid'],['Client coffee','28/11/2026 · Draft','£9.60','Draft']]
+        : [['AWS — November','28/11/2026 · Company card · Engineering','£1,180.00','Approved'],['Client dinner — Hawksmoor','25/11/2026 · Priya Shah','£186.40','With Finance'],['Train to Manchester','25/11/2026 · Tom Ellis','£92.30','With manager'],['Taxi — Heathrow','24/11/2026 · Tom Ellis','£38.50','Returned'],['Google Workspace','22/11/2026 · Company card · Operations','£264.00','Approved']];
+      txns = rows.map(([name, sub, amount, st]) => ({ name, sub, amount, tag: st, tagBg: TAG[st][0], tagFg: TAG[st][1], bg: 'var(--soft,#f1f1ec)', fg: INK, initial: name[0], amtColor: INK }));
+    }
+
+    const alerts = company
+      ? (isMember ? [{ dot: HOT, title: '"Taxi — Heathrow" was returned: receipt required above £25.00', when: '27/11 · Finance' }, { dot: LIME, title: '"Train to Bristol" approved — £64.10 to be paid 05/12', when: '22/11' }]
+         : [{ dot: HOT, title: 'Sales reached 80% of its £3,500.00 budget', when: '28/11 · Budget alert' }, { dot: '#ffb547', title: '2 claims have waited more than 3 working days', when: '29/11 · Approval reminder' }, { dot: LIME, title: 'Weekly summary sent to 4 admins', when: '23/11 · Monday summary' }])
+      : [{ dot: HOT, title: 'Eating out reached 80% of its £250.00 budget', when: '26/11 · Budget alert' }, { dot: HOT, title: 'Subscriptions reached 80% of its £60.00 budget', when: '24/11 · Budget alert' }, { dot: LIME, title: 'Income reached 90% of the £4,180.00 expected', when: '27/11 · Income alert' }];
+
+    const bills = company
+      ? [{ day: '01', name: 'Office rent', account: 'Business current · Monthly', amount: '£4,200.00' }, { day: '02', name: 'Google Workspace', account: 'Company card · Monthly', amount: '£264.00' }, { day: '03', name: 'AWS', account: 'Company card · Monthly', amount: '£1,180.00' }, { day: '05', name: 'Payroll reimbursements', account: 'Business current', amount: '£1,204.70' }]
+      : [{ day: '01', name: 'Rent', account: 'Main account · Monthly', amount: '£995.00' }, { day: '01', name: 'Council tax', account: 'Main account · Monthly', amount: '£142.00' }, { day: '03', name: 'Octopus Energy', account: 'Main account · Monthly', amount: '£86.40' }, { day: '05', name: 'PureGym', account: 'Main account · Monthly', amount: '£34.99' }];
+
+    const pie = company
+      ? { title: isLM ? 'Team spend by category' : 'Spend by category', total: isLM ? '£2,948' : '£14,862', sub: 'approved',
+          rows: [['Software', INK, isLM ? '£1,327' : '£6,688', '45%'], ['Travel', LIME, isLM ? '£619' : '£3,121', '21%'], ['Meals', '#9aa0ff', isLM ? '£442' : '£2,229', '15%'], ['Other', 'var(--line,#e4e4de)', isLM ? '£560' : '£2,824', '19%']].map(([name, color, amount, pct]) => ({ name, color, amount, pct })) }
+      : { title: 'Spending by category', total: '£2,164', sub: '9 categories',
+          rows: [['Housing', INK, '£995.58', '46%'], ['Groceries', LIME, '£476.15', '22%'], ['Eating out', '#9aa0ff', '£346.29', '16%'], ['Other', 'var(--line,#e4e4de)', '£346.28', '16%']].map(([name, color, amount, pct]) => ({ name, color, amount, pct })) };
+
+    const line = company
+      ? { sub: '£5,138.00 left · £2,318.40 more committed', budget: '£20,000', axis: ['£20k', '£13k', '£7k', '£0'] }
+      : { sub: '£835.70 left in budget', budget: '£3,000', axis: ['£3k', '£2k', '£1k', '£0'] };
+
+    const setup = [
+      { mark: '✓', title: 'Main account created', sub: 'Add savings or cash accounts any time', bg: LIME, fg: '#0e0f0c' },
+      { mark: '02', title: 'Add your first transaction', sub: 'Income or an expense — takes 20 seconds', bg: 'var(--soft,#f1f1ec)', fg: INK },
+      { mark: '03', title: 'Set a monthly budget', sub: 'Alerts at 80% and 100%', bg: 'var(--soft,#f1f1ec)', fg: INK },
+    ];
+
+    const demoRoles = ['Member', 'Line manager', 'Finance'].map(label => ({ label, bg: label === role ? LIME : 'transparent', fg: label === role ? '#0e0f0c' : '#a3a59c' }));
+
+    return {
+      desktop: !mobile, mobile, empty, full: !empty, demo: !!P.demo,
+      mode, tablet, outerPad: framed ? '32px 16px' : '0', shellW: dev === 'Mobile' ? '390px' : dev === 'Tablet' ? '820px' : '100%', shellH: dev === 'Mobile' ? '844px' : dev === 'Tablet' ? '1180px' : 'auto', railH: framed ? '1180px' : '100vh',
+      shellMinH: framed ? '0' : '100vh', shellR: dev === 'Mobile' ? '44px' : dev === 'Tablet' ? '32px' : '0', shellOverflow: framed ? 'auto' : 'visible',
+      shellShadow: framed ? '0 0 0 10px #0e0f0c, 0 30px 60px rgba(14,15,12,.25)' : 'none',
+      mainPad: mobile ? '20px 16px 16px' : tablet ? '20px 20px 32px 4px' : '24px 32px 40px 8px',
+      isCompany: company, seesMoney, isMember, isLM, isStaff, isApprover, showReimb: company && seesMoney,
+      showPie: !isMember, showAlert: P.showAlert ?? true,
+      wsName: company ? 'Acre & Co.' : 'Amara Okafor', wsType: company ? 'Company' : 'Personal', wsInitials: company ? 'AC' : 'AO',
+      userInitials: initials, greeting: 'Good morning, ' + first, roleSuffix: company ? ' · ' + role : '',
+      addLabel: company && !seesMoney ? 'New expense' : 'Add transaction',
+      incomeLabel: company ? 'Money in' : 'Income', budgetTitle: company ? (isMember ? 'Your cost centre' : 'Cost centre budgets') : 'Budgets',
+      billsTitle: company ? 'Upcoming recurring' : 'Upcoming bills', txTitle: company ? (isMember ? 'My expenses' : 'Latest expenses') : 'Recent transactions',
+      hero, stats, banner, queue, approvalCount, queueTitle, track, months, budgets, txns, alerts, bills, pie, line, setup, demoRoles,
+      owed: [{ initials: 'PS', name: 'Priya Shah', amount: '£412.20' }, { initials: 'TE', name: 'Tom Ellis', amount: '£148.60' }, { initials: 'SK', name: 'Sara Kim', amount: '£399.00' }],
+      team: [{ initials: 'TE', name: 'Tom Ellis', amount: '£486.20' }, { initials: 'SK', name: 'Sara Kim', amount: '£1,212.00' }, { initials: 'NA', name: 'Nia Adeyemi', amount: '£644.80' }],
+    };
+  }
+
+  state = { av: 'signin', resetSent: false, ws: null, wsOpen: false, paused: {}, readAll: false, read: {}, nf: 'All', paid: false, prefs: { inapp: true, email: true, digest: false, push: false }, period: 'Month', page: 'dashboard', drawer: false, sel: 0, authed: true, theme: null, more: false, vw: typeof window !== 'undefined' ? window.innerWidth : 1280 };
+  componentDidMount() { this._rs = () => this.setState({ vw: window.innerWidth }); window.addEventListener('resize', this._rs); }
+  componentWillUnmount() { window.removeEventListener('resize', this._rs); }
+  renderVals() {
+    const v = this.baseVals();
+    const P = this.props, s = this.state;
+    const company = v.isCompany, role = company ? (P.role || 'Finance') : 'Owner';
+    const INK = 'var(--ink,#0e0f0c)', LIME = '#d4f25a', TXT = 'var(--text,#0e0f0c)', SOFT = 'var(--soft,#f1f1ec)', T2 = 'var(--text2,#4a4c45)', MUT = 'var(--muted,#6b6d66)', MUT2 = 'var(--muted2,#8a8c84)', GREEN = '#5f8f1f';
+    const showMembers = company && v.seesMoney;
+    const showReimbNav = company && (v.seesMoney || v.isMember);
+    const allowed = { notifications: true, recurring: v.seesMoney, reimbursements: showReimbNav, dashboard: true, transactions: true, approvals: v.isApprover, budgets: true, accounts: v.seesMoney, categories: true, reports: v.seesMoney, members: showMembers, settings: true };
+    const page = allowed[s.page] ? s.page : 'dashboard';
+    const nav = {}, go = {}, pg = {};
+    Object.keys(allowed).forEach(k => { const on = k === page; nav[k] = { bg: on ? INK : 'transparent', fg: on ? 'var(--inkfg,#d4f25a)' : MUT }; go[k] = () => this.setState({ page: k, drawer: false }); pg[k] = on; });
+
+    const TH = {
+      Light: { bg: '#eceef8', outer: '#dcdff0', card: '#ffffff', text: '#0e0f0c', text2: '#4a4c45', muted: '#6b6d66', muted2: '#8a8c84', soft: '#f1f2f8', track: '#eeeee9', line: '#ecedf3', line2: '#c9cbd9', seg: '#dfe1f0', ink: '#0e0f0c', inkfg: '#d4f25a', panel: '#0e0f0c', sw: 'linear-gradient(135deg,#eceef8 50%,#0e0f0c 50%)' },
+      Dark: { bg: '#0d0e12', outer: '#050507', card: '#17191f', text: '#f2f2f0', text2: '#c9cac4', muted: '#9a9ca6', muted2: '#7a7c88', soft: '#20232b', track: '#2a2d36', line: '#252830', line2: '#3a3d48', seg: '#23262e', ink: '#eef0f4', inkfg: '#0e0f0c', panel: '#23262f', sw: 'linear-gradient(135deg,#17191f 50%,#d4f25a 50%)' },
+      Ocean: { bg: '#e2edf5', outer: '#cfe0ec', card: '#ffffff', text: '#0b1b2e', text2: '#34465a', muted: '#566a80', muted2: '#7a8da2', soft: '#edf4f9', track: '#e3ecf3', line: '#e4edf4', line2: '#b9cddd', seg: '#d2e2ee', ink: '#0b1b2e', inkfg: '#d4f25a', panel: '#0b1b2e', sw: 'linear-gradient(135deg,#e2edf5 50%,#0b1b2e 50%)' },
+    };
+    const themeName = TH[s.theme] ? s.theme : (TH[P.theme] ? P.theme : 'Dark');
+    const th = TH[themeName];
+    const themes = Object.keys(TH).map(n => ({ name: n, swatch: TH[n].sw, ring: n === themeName ? TXT : 'transparent', onClick: () => this.setState({ theme: n }) }));
+
+    const gbp2 = n => n.toLocaleString('en-GB', { style: 'currency', currency: 'GBP' });
+    const TAG = { Approved: ['#eef8c8', '#4d5c12'], 'With manager': ['#ecedff', '#3b3fa8'], 'With Finance': ['#fff3d6', '#7a4f00'], Returned: ['#fff0eb', '#c2381a'], Draft: [SOFT, T2], Paid: [SOFT, T2], Recurring: ['#ecedff', '#3b3fa8'], 'One-off': [SOFT, T2], Transfer: ['#eef8c8', '#4d5c12'] };
+    const mk = (name, who, cat, tag, amount) => ({ name, who, cat, tag, tagBg: TAG[tag][0], tagFg: TAG[tag][1], amount, amtColor: amount[0] === '+' ? GREEN : TXT, bg: SOFT, fg: TXT, initial: name[0] });
+    const grp = (day, total, rows) => ({ day, total, rows: rows.map(r => mk.apply(null, r)) });
+    let txGroups;
+    if (!company) txGroups = [
+      grp('Sat 28 Nov', '−£71.05', [["Sainsbury's", 'Main account', 'Groceries', 'One-off', '−£64.20'], ['Pret A Manger', 'Main account', 'Eating out', 'One-off', '−£6.85']]),
+      grp('Fri 27 Nov', '+£3,826.01', [['Salary — Northwind Ltd', 'Main account', 'Income', 'Recurring', '+£3,850.00'], ['Amazon', 'Main account', 'Shopping', 'One-off', '−£23.99']]),
+      grp('Thu 26 Nov', '−£62.70', [['Dishoom', 'Main account', 'Eating out', 'One-off', '−£48.50'], ['Uber', 'Main account', 'Transport', 'One-off', '−£14.20']]),
+      grp('Wed 25 Nov', '−£22.25', [['TfL', 'Cash', 'Transport', 'One-off', '−£12.80'], ['Boots', 'Main account', 'Health', 'One-off', '−£9.45']]),
+      grp('Tue 24 Nov', '−£22.98', [['Spotify', 'Main account', 'Subscriptions', 'Recurring', '−£11.99'], ['Netflix', 'Main account', 'Subscriptions', 'Recurring', '−£10.99'], ['Main account → Savings', 'Transfer', 'Transfer', 'Transfer', '£500.00']]),
+    ];
+    else if (v.isMember) txGroups = [
+      grp('Sat 28 Nov', '1 draft', [['Client coffee — Ozone', 'Out of pocket', 'Meals', 'Draft', '£9.60']]),
+      grp('Wed 25 Nov', '1 claim', [['Client dinner — Hawksmoor', 'Out of pocket · receipt attached', 'Meals', 'With Finance', '£186.40']]),
+      grp('Tue 24 Nov', '1 claim', [['Taxi — Heathrow', 'Out of pocket · receipt missing', 'Travel', 'Returned', '£38.50']]),
+      grp('Wed 18 Nov', '1 claim', [['Train to Bristol', 'Out of pocket', 'Travel', 'Approved', '£64.10']]),
+      grp('Sat 14 Nov', '1 claim', [['Notebook & pens', 'Out of pocket', 'Office', 'Paid', '£12.40']]),
+    ];
+    else txGroups = [
+      grp('Sat 28 Nov', '2 expenses', [['AWS — November', 'Company card · Jordan Blake', 'Software', 'Approved', '£1,180.00'], ['Pret — team breakfast', 'Sara Kim · Out of pocket', 'Meals', 'With manager', '£42.60']]),
+      grp('Wed 25 Nov', '2 expenses', [['Client dinner — Hawksmoor', 'Priya Shah · Out of pocket', 'Meals', 'With Finance', '£186.40'], ['Train to Manchester', 'Tom Ellis · Out of pocket', 'Travel', 'With manager', '£92.30']]),
+      grp('Tue 24 Nov', '2 expenses', [['Taxi — Heathrow', 'Tom Ellis · Out of pocket', 'Travel', 'Returned', '£38.50'], ['Figma — annual seat', 'Leo Grant · Out of pocket', 'Software', 'With Finance', '£144.00']]),
+      grp('Sun 22 Nov', '2 expenses', [['Google Workspace', 'Company card · Jordan Blake', 'Software', 'Approved', '£264.00'], ['Hotel — Leeds', 'Rob Hale · Out of pocket', 'Travel', 'With Finance', '£212.00']]),
+    ];
+    const txSummary = (!company ? [['Money in', '+£3,850.00', GREEN], ['Money out', '£2,164.30', TXT], ['Net', '+£1,685.70', TXT]]
+      : v.isStaff && v.isMember ? [['Claimed', '£486.20', TXT], ['Owed to you', '£148.60', GREEN], ['Returned · 1', '£38.50', '#c2381a']]
+      : [['Approved', '£14,862.00', TXT], ['Pending · 11', '£2,318.40', TXT], ['Returned · 2', '£61.30', '#c2381a']]).map(([label, value, color]) => ({ label, value, color }));
+    const txFilters = (company ? ['All', 'Pending', 'Approved', 'Returned'] : ['All', 'Expenses', 'Income', 'Transfers'])
+      .map((label, i) => ({ label, bg: i === 0 ? 'var(--card,#fff)' : 'transparent', fg: i === 0 ? TXT : MUT, sh: i === 0 ? '0 1px 2px rgba(14,15,12,.08)' : 'none' }));
+
+    const bc = (name, sp, l, c) => { const p = Math.round(sp / l * 100), hot = p >= 80, over = p >= 100;
+      return { name, period: c ? 'Monthly · ' + gbp2(c) + ' committed' : 'Monthly · resets 01/12', spent: gbp2(sp), limit: gbp2(l), pctLabel: p + '%', dash: Math.min(p, 100) + ' 100',
+        ring: over ? '#c2381a' : hot ? '#ff7a59' : INK, tag: over ? '100% reached' : hot ? '80% alert sent' : 'On track',
+        tagBg: over ? '#fff0eb' : hot ? '#fff3d6' : '#eef8c8', tagFg: over ? '#c2381a' : hot ? '#7a4f00' : '#4d5c12',
+        left: sp > l ? 'Over by ' + gbp2(sp - l) : gbp2(l - sp) + ' left', leftColor: sp > l ? '#c2381a' : MUT }; };
+    const ccs = [['Marketing', 6800, 10000, 1120], ['Engineering', 4210, 6000, 640], ['Sales', 2650, 3500, 380], ['Operations', 1202, 2500, 178]];
+    const budgetCards = !company ? [['Housing', 995.58, 1000], ['Groceries', 412, 520], ['Eating out', 210, 250], ['Transport', 96, 180], ['Subscriptions', 58, 60], ['Fun', 64, 200]].map(b => bc(b[0], b[1], b[2]))
+      : (v.isMember ? ccs.slice(0, 1) : ccs).map(b => bc(b[0], b[1], b[2], b[3]));
+    const bTotal = !company ? { label: 'November · 6 budgets', spent: '£1,835.58', limit: '£2,210.00', pct: '83%', cpct: '0%', note: '£374.42 left, with 1 day to go' }
+      : v.isMember ? { label: 'Marketing · November', spent: '£6,800.00', limit: '£10,000.00', pct: '68%', cpct: '11%', note: '£1,120.00 more is committed in pending claims' }
+      : { label: 'All cost centres · November', spent: '£14,862.00', limit: '£22,000.00', pct: '68%', cpct: '11%', note: 'Lime is approved spend · olive is committed in pending claims' };
+
+    const accountCards = (company
+      ? [['Business current', 'Current account', true, '£61,402.10', 'Last used today', 'var(--panel,#0e0f0c)', '#fff', LIME, 'M0 62 L40 58 L80 64 L120 48 L160 52 L200 40 L240 44 L300 30'], ['Company card', 'Visa · ends 4821', false, '£18,313.30', '£6,120.00 spent this month', 'var(--card,#fff)', TXT, '#9aa0ff', 'M0 70 L60 64 L120 56 L180 50 L240 40 L300 28'], ['Petty cash', 'Cash float', false, '£4,500.00', 'Topped up 01/11', LIME, '#0e0f0c', '#0e0f0c', 'M0 40 L50 52 L100 46 L150 60 L200 54 L250 64 L300 58']]
+      : [['Main account', 'Current account', true, '£4,210.18', 'Last used today · 112 transactions', 'var(--panel,#0e0f0c)', '#fff', LIME, 'M0 62 L40 58 L80 64 L120 48 L160 52 L200 40 L240 44 L300 30'], ['Savings', 'Savings account', false, '£8,020.00', '+£500.00 this month', 'var(--card,#fff)', TXT, '#9aa0ff', 'M0 70 L60 64 L120 56 L180 50 L240 40 L300 28'], ['Cash', 'Wallet', false, '£250.34', 'Last used 25/11', LIME, '#0e0f0c', '#0e0f0c', 'M0 40 L50 52 L100 46 L150 60 L200 54 L250 64 L300 58']])
+      .map(([name, type, isDefault, balance, meta, bg, fg, line, path]) => ({ name, type, isDefault, balance, meta, bg, fg, line, path }));
+
+    const CC = [INK, LIME, '#9aa0ff', '#ff7a59', '#ffb547', '#5fb894'], CS = [SOFT, '#f3fbd6', '#ecedff', '#fff0eb', '#fff6e3', '#e6f5ee'];
+    const cat = (rows) => rows.map(([name, count, amount, hasBudget], i) => ({ name, count, amount, hasBudget, color: CC[i % 6], soft: CS[i % 6] }));
+    const exp = company ? [['Software', '18 expenses', '£6,688.00', true], ['Travel', '31 expenses', '£3,121.00', true], ['Meals', '24 expenses', '£2,229.00', false], ['Equipment', '6 expenses', '£1,410.00', true], ['Training', '4 expenses', '£980.00', false], ['Office', '13 expenses', '£434.00', false]]
+      : [['Housing', '2 transactions', '£995.58', true], ['Groceries', '14 transactions', '£476.15', true], ['Eating out', '9 transactions', '£346.29', true], ['Transport', '12 transactions', '£142.60', true], ['Subscriptions', '4 transactions', '£58.00', true], ['Shopping', '6 transactions', '£145.68', false]];
+    const inc = company ? [['Client payments', '9 payments', '£21,340.00', false], ['Grants', '1 payment', '£5,000.00', false]] : [['Salary', '1 transaction', '£3,850.00', false], ['Freelance', 'No transactions yet', '£0.00', false], ['Interest', '1 transaction', '£12.40', false]];
+    const catGroups = [{ title: 'Expense categories', count: exp.length + ' categories', rows: cat(exp) }].concat(v.seesMoney ? [{ title: 'Income categories', count: inc.length + ' categories', rows: cat(inc) }] : []);
+
+    const kpis = (company
+      ? [['Approved spend', '£14,862', '+8% vs October', '#c2381a'], ['Average time to approve', '1.8 days', '−0.4 days vs October', GREEN], ['Claims this month', '96', '11 still pending', MUT2], ['Cost centres over 80%', '1', 'Sales, at 87%', MUT2]]
+      : [['Savings rate', '44%', '+6 pts vs October', GREEN], ['Average daily spend', '£74.63', '−£8.10 vs October', GREEN], ['Biggest category', 'Housing', '46% of spending', MUT2], ['Transactions', '148', '+12 vs October', MUT2]])
+      .map(([label, value, note, noteColor]) => ({ label, value, note, noteColor }));
+    const YL = ['DEC', 'JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV'], YI = [70, 60, 62, 64, 66, 60, 62, 64, 62, 64, 66, 58], YO = [64, 50, 44, 52, 48, 46, 48, 58, 71, 52, 60, 47];
+    const year = YL.map((label, i) => ({ label, inc: YI[i] + '%', out: YO[i] + '%' }));
+    const ch = (c) => c === '0%' ? [SOFT, T2] : c[0] === '+' ? ['#fff0eb', '#c2381a'] : ['#eef8c8', '#4d5c12'];
+    const reportRows = (company
+      ? [['Software', '£6,688.00', '£6,104.00', '+10%'], ['Travel', '£3,121.00', '£3,402.00', '−8%'], ['Meals', '£2,229.00', '£1,880.00', '+19%'], ['Equipment', '£1,410.00', '£1,410.00', '0%'], ['Training', '£980.00', '£1,240.00', '−21%'], ['Office', '£434.00', '£512.00', '−15%']]
+      : [['Housing', '£995.58', '£995.58', '0%'], ['Groceries', '£476.15', '£438.20', '+9%'], ['Eating out', '£346.29', '£280.10', '+24%'], ['Transport', '£142.60', '£168.40', '−15%'], ['Subscriptions', '£58.00', '£58.00', '0%'], ['Shopping', '£145.68', '£212.30', '−31%']])
+      .map(([name, now, prev, change], i) => { const c = ch(change); return { name, now, prev, change, color: CC[i % 6], chBg: c[0], chFg: c[1] }; });
+
+    const q = v.queue || [];
+    const sel = Math.min(s.sel, Math.max(q.length - 1, 0));
+    const queueSel = q.map((it, i) => Object.assign({}, it, { bg: i === sel ? SOFT : 'transparent', onClick: () => this.setState({ sel: i }) }));
+    const c0 = q[sel] || { title: '', person: '', amount: '', meta: '', waiting: '' };
+    const catOf = { 'Client dinner — Hawksmoor': 'Meals', 'Train to Manchester': 'Travel', 'Figma — annual seat': 'Software', 'Brighton SEO ticket': 'Training', 'Team lunch': 'Meals', 'Hotel — Leeds': 'Travel', 'Laptop stand': 'Equipment' };
+    const isLMr = role === 'Line manager';
+    const cur = { title: c0.title, person: c0.person, amount: c0.amount, date: '25/11/2026',
+      receipt: 'receipt-' + (c0.title.split(' ')[0] || 'claim').toLowerCase() + '.jpg',
+      facts: [{ k: 'Category', v: catOf[c0.title] || 'Travel' }, { k: 'Cost centre', v: c0.meta === 'Receipt attached' ? 'Marketing' : c0.meta }, { k: 'Paid by', v: 'Out of pocket' }, { k: 'Waiting', v: c0.waiting }],
+      timeline: isLMr
+        ? [{ label: 'Submitted', sub: c0.person + ' · 25/11', dot: INK }, { label: 'Line manager — you', sub: 'Waiting for your review', dot: LIME }, { label: 'Finance', sub: 'Next step', dot: 'var(--track,#eeeee9)' }]
+        : [{ label: 'Submitted', sub: c0.person + ' · 25/11', dot: INK }, { label: 'Line manager approved', sub: 'Priya Shah · 26/11', dot: INK }, { label: 'Finance — you', sub: 'Waiting for your review', dot: LIME }] };
+
+    const RC = { Owner: ['#eef8c8', '#4d5c12'], Finance: ['#fff3d6', '#7a4f00'], 'Line manager': ['#ecedff', '#3b3fa8'], Member: [SOFT, T2], Auditor: ['#e6f5ee', '#1f6b4c'] };
+    const people = [['Amara Okafor', 'amara@acre.co', 'Owner', '—', '—', 'Active'], ['Jordan Blake', 'jordan@acre.co', 'Finance', '—', 'Operations', 'Active'], ['Priya Shah', 'priya@acre.co', 'Line manager', 'Amara Okafor', 'Marketing', 'Active'], ['Tom Ellis', 'tom@acre.co', 'Member', 'Priya Shah', 'Marketing', 'Active'], ['Sara Kim', 'sara@acre.co', 'Member', 'Priya Shah', 'Marketing', 'Active'], ['Leo Grant', 'leo@acre.co', 'Member', 'None — goes to Finance', 'Engineering', 'Active'], ['Rob Hale', 'rob@acre.co', 'Auditor', '—', 'Sales', 'Active'], ['mia.cole@acre.co', 'Invite sent 27/11 · expires in 5 days', 'Member', 'Priya Shah', 'Operations', 'Invited']]
+      .map(([name, email, r, lm, cc, status]) => ({ name, email, role: r, lm, cc, status, initials: status === 'Invited' ? '@' : name.split(' ').map(w => w[0]).join(''), avBg: SOFT, roleBg: RC[r][0], roleFg: RC[r][1], dot: status === 'Active' ? GREEN : '#ffb547' }));
+
+    const names = { Owner: 'Amara Okafor', Finance: 'Jordan Blake', 'Line manager': 'Priya Shah', Member: 'Tom Ellis' };
+    const fullName = company ? names[role] : 'Amara Okafor';
+    const email = company ? fullName.split(' ')[0].toLowerCase() + '@acre.co' : 'amara@okafor.co.uk';
+
+    const cmp = v.mobile;
+    const R = { reimbCols: cmp ? '40px minmax(0,1fr) auto' : '40px minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) 110px', txCols: cmp ? '40px minmax(0,1fr) auto' : '40px minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) 110px', memCols: cmp ? 'minmax(0,1fr) auto' : 'minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 90px', repCols: cmp ? 'minmax(0,1fr) auto auto' : 'minmax(0,1.4fr) repeat(3,minmax(0,1fr))', rowPad: cmp ? '16px' : '20px', wide: cmp ? 'none' : 'block', wideFlex: cmp ? 'none' : 'flex', wideGrid: cmp ? 'none' : 'grid', yearGap: cmp ? '3px' : '8px' };
+    const ON = { bg: '#2c2f38', fg: '#d4f25a' }, OFF = { bg: 'transparent', fg: '#a3a59c' };
+    const inMore = !['dashboard', 'transactions', 'budgets'].includes(page);
+    const mnav = { dashboard: Object.assign({ onClick: go.dashboard }, page === 'dashboard' ? ON : OFF), transactions: Object.assign({ onClick: go.transactions }, page === 'transactions' ? ON : OFF), budgets: Object.assign({ onClick: go.budgets }, page === 'budgets' ? ON : OFF), more: Object.assign({ onClick: () => this.setState({ more: true }) }, inMore || s.more ? ON : OFF) };
+    const subs = { notifications: '', recurring: '', reimbursements: '', approvals: v.isApprover ? v.approvalCount + ' waiting' : '', accounts: '', categories: '', reports: '', members: '', settings: '' };
+    const moreItems = ['approvals', 'notifications', 'recurring', 'reimbursements', 'accounts', 'categories', 'reports', 'members', 'settings'].filter(k => allowed[k]).map(k => ({ label: k === 'reimbursements' ? 'Reimburse' : k[0].toUpperCase() + k.slice(1), sub: subs[k], bg: k === page ? INK : SOFT, fg: k === page ? 'var(--inkfg,#d4f25a)' : TXT, onClick: () => this.setState({ page: k, more: false, drawer: false }) }));
+    const per = s.period;
+    const periods = ['Week', 'Month', 'Year'].map(label => ({ label, bg: label === per ? 'var(--card,#fff)' : 'transparent', fg: label === per ? TXT : MUT, sh: label === per ? '0 1px 2px rgba(14,15,12,.08)' : 'none', onClick: () => this.setState({ period: label }) }));
+    let hero = v.hero, stats = v.stats, months = v.months, line = Object.assign({ title: 'Spending this month', x: ['01 Nov', '08 Nov', '15 Nov', '22 Nov', '30 Nov'] }, v.line), pie = v.pie;
+    const bars = (labels, I, O) => labels.map((label, k) => ({ label, inc: I[k] + '%', out: O[k] + '%', color: k === labels.length - 1 ? LIME : '#e6f3a8' }));
+    if (per === 'Week') {
+      months = bars(['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'], [0, 0, 0, 0, 92, 0, 0], [22, 30, 18, 40, 26, 48, 12]);
+      line = { title: 'Spending this week', sub: company ? '£3,412.00 approved · 23–29 Nov' : '£412.30 spent · 23–29 Nov', budget: company ? '£4,600' : '£700', axis: company ? ['£4.6k', '£3k', '£1.5k', '£0'] : ['£700', '£470', '£230', '£0'], x: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] };
+      if (v.seesMoney) {
+        hero = Object.assign({}, hero, { delta: company ? '+£1,480.00 this week' : '+£3,437.70 this week' });
+        stats = company
+          ? [Object.assign({}, stats[0], { value: '£3,412.00', chip: '74%', note: 'of £4,600 weekly pace' }), Object.assign({}, stats[1], { value: '£640.20', chip: '4 pending' })]
+          : [Object.assign({}, stats[0], { value: '£3,850.00', chip: '100%', pct: '100%', note: 'Salary arrived Friday' }), Object.assign({}, stats[1], { value: '£412.30', chip: '59%', pct: '59%', note: 'of £700.00 weekly pace' })];
+      }
+      pie = Object.assign({}, pie, { total: company ? '£3,412' : '£412', sub: 'this week' });
+    } else if (per === 'Year') {
+      months = bars(['DEC', 'JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV'], [70, 60, 62, 64, 66, 60, 62, 64, 62, 64, 66, 58], [64, 50, 44, 52, 48, 46, 48, 58, 71, 52, 60, 47]);
+      line = { title: 'Spending this year', sub: company ? '£168,240.00 approved · Dec 2025 – Nov 2026' : '£27,904.10 spent · £8,095.90 left in yearly budget', budget: company ? '£240,000' : '£36,000', axis: company ? ['£240k', '£160k', '£80k', '£0'] : ['£36k', '£24k', '£12k', '£0'], x: ['Dec', 'Mar', 'Jun', 'Sep', 'Nov'] };
+      if (v.seesMoney) {
+        hero = Object.assign({}, hero, { delta: company ? '+£52,310.00 this year' : '+£6,840.20 this year' });
+        stats = company
+          ? [Object.assign({}, stats[0], { value: '£168,240.00', chip: '70%', pct: '70%', note: 'of £240,000 yearly budgets' }), Object.assign({}, stats[1], { value: '£2,318.40', chip: '11 pending' })]
+          : [Object.assign({}, stats[0], { value: '£46,200.00', chip: '96%', pct: '96%', note: 'of £48,160.00 expected' }), Object.assign({}, stats[1], { value: '£27,904.10', chip: '78%', pct: '78%', note: 'of £36,000.00 yearly budget' })];
+      }
+      pie = Object.assign({}, pie, { total: company ? '£168k' : '£27,904', sub: 'this year' });
+    }
+    // chart shapes
+    const shape = (fr, endX) => { const n = fr.length, xs = fr.map((_, i) => Math.round(n === 1 ? 0 : i * endX / (n - 1))), ys = fr.map(f => Math.round(190 - 180 * f));
+      const pts = xs.map((x, i) => x + ' ' + ys[i]); const ex = xs[n - 1], ey = ys[n - 1];
+      return { path: 'M' + pts.join(' L'), area: 'M0 190 L' + pts.join(' L') + ' L' + ex + ' 190 Z', ex, ey, proj: 'M' + ex + ' ' + ey + ' L600 ' + Math.max(10, ey - Math.round((600 - ex) * 0.6)) }; };
+    const SH = { Month: shape([0.33, 0.36, 0.41, 0.46, 0.5, 0.56, 0.61, 0.67, 0.72], 579), Week: shape([0.06, 0.14, 0.19, 0.31, 0.37, 0.52, 0.59], 600), Year: shape([0.06, 0.12, 0.17, 0.24, 0.30, 0.37, 0.44, 0.51, 0.60, 0.66, 0.72, 0.78], 590) };
+    line = Object.assign({}, line, SH[per]);
+    const segs = (p) => { let acc = 0; return p.map(x => { const o = { d: (x - 1) + ' ' + (101 - x), o: String(-acc) }; acc += x; return o; }); };
+    const PIES = company
+      ? { Week: [['Software', '£1,774', 52], ['Travel', '£614', 18], ['Meals', '£682', 20], ['Other', '£342', 10]], Month: null, Year: [['Software', '£68,978', 41], ['Travel', '£42,060', 25], ['Meals', '£26,918', 16], ['Other', '£30,284', 18]] }
+      : { Week: [['Groceries', '£156.70', 38], ['Eating out', '£111.30', 27], ['Transport', '£82.50', 20], ['Other', '£61.80', 15]], Month: null, Year: [['Housing', '£11,946.00', 43], ['Groceries', '£5,302.10', 19], ['Eating out', '£3,907.00', 14], ['Other', '£6,749.00', 24]] };
+    const PC = [INK, LIME, '#9aa0ff', 'var(--line,#e4e4de)'];
+    if (PIES[per]) pie = Object.assign({}, pie, { rows: PIES[per].map(([name, amount, p], i) => ({ name, amount, pct: p + '%', color: PC[i] })) });
+    { const sg = segs(pie.rows.map(r => parseInt(r.pct, 10))); const ex = {}; sg.forEach((g, i) => { ex['d' + i] = g.d; ex['o' + i] = g.o; }); pie = Object.assign({}, pie, ex); }
+
+    // auth
+    const av = { signin: s.av === 'signin', signup: s.av === 'signup', verify: s.av === 'verify', reset: s.av === 'reset' };
+    const auth = { signin: () => this.setState({ av: 'signin', resetSent: false }), signup: () => this.setState({ av: 'signup' }), verify: () => this.setState({ av: 'verify' }), reset: () => this.setState({ av: 'reset', resetSent: false }), sent: () => this.setState({ resetSent: true }) };
+    const otp = ['4', '8', '2', '9', '', ''].map((d, i) => ({ v: d, border: i === 4 ? '2px solid var(--text,#0e0f0c)' : '1px solid var(--line,#e4e4de)' }));
+
+    // workspace switcher
+    const wsList = [['Personal', 'Amara Okafor', 'Personal · 3 accounts', 'AO', '#d4f25a'], ['Company', 'Acre & Co.', 'Company · 8 members', 'AC', '#9aa0ff']].map(([k, name, sub, initials, avBg]) => ({ name, sub, initials, avBg, check: (k === 'Company') === company ? '✓' : '', bg: (k === 'Company') === company ? 'var(--soft,#f1f2f8)' : 'transparent', onClick: () => this.setState({ ws: k, wsOpen: false, page: 'dashboard' }) }));
+
+    // recurring
+    const recSrc = company
+      ? [['p1', '01', 'DEC', 'Office rent', 'Business current · Operations', 'Monthly', '£4,200.00', false], ['p2', '02', 'DEC', 'Google Workspace', 'Company card · Operations', 'Monthly', '£264.00', false], ['p3', '03', 'DEC', 'AWS', 'Company card · Engineering', 'Monthly', '£1,180.00', false], ['p4', '05', 'DEC', 'Figma — team plan', 'Company card · Engineering', 'Monthly', '£288.00', false], ['p5', '15', 'DEC', 'Client retainer — Lumen', 'Business current · Income', 'Monthly', '+£6,500.00', true], ['p6', '01', 'JAN', 'Insurance', 'Business current · Operations', 'Yearly', '£2,940.00', false]]
+      : [['p1', '01', 'DEC', 'Rent', 'Main account · Housing', 'Monthly', '£995.00', false], ['p2', '01', 'DEC', 'Council tax', 'Main account · Housing', 'Monthly', '£142.00', false], ['p3', '03', 'DEC', 'Octopus Energy', 'Main account · Bills', 'Monthly', '£86.40', false], ['p4', '05', 'DEC', 'PureGym', 'Main account · Health', 'Monthly', '£34.99', false], ['p5', '24', 'DEC', 'Spotify', 'Main account · Subscriptions', 'Monthly', '£11.99', false], ['p6', '27', 'DEC', 'Salary — Northwind Ltd', 'Main account · Income', 'Monthly', '+£3,850.00', true], ['p7', '01', 'DEC', 'Main account → Savings', 'Transfer', 'Monthly', '£500.00', false]];
+    const recRules = recSrc.map(([id, day, mon, name, sub, freq, amount, income], i) => { const on = !s.paused[id];
+      return { day, mon, name, sub: on ? sub : sub + ' · Paused', freq, amount, amtColor: income ? GREEN : TXT, border: i === 0 ? 'none' : '1px solid var(--line,#e4e4de)', op: on ? '1' : '.5',
+        togBg: on ? INK : 'var(--line,#e4e4de)', togJ: on ? 'flex-end' : 'flex-start', knob: on ? 'var(--inkfg,#d4f25a)' : '#fff', toggle: () => this.setState(st => ({ paused: Object.assign({}, st.paused, { [id]: !st.paused[id] }) })) }; });
+    const activeOut = recSrc.filter(r => !s.paused[r[0]] && !r[7]).length;
+    const recStats = (company ? [['Committed each month', '£5,932.00', TXT, activeOut + ' active outgoing rules'], ['Expected in', '+£6,500.00', GREEN, '1 client retainer'], ['Next payment', '01/12', TXT, 'Office rent · £4,200.00']]
+      : [['Bills each month', '£1,270.38', TXT, activeOut + ' active outgoing rules'], ['Expected income', '+£3,850.00', GREEN, 'Salary on the 27th'], ['Next payment', '01/12', TXT, 'Rent · £995.00']]).map(([label, value, color, note]) => ({ label, value, color, note }));
+    const dueDays = company ? { 1: 'o', 2: 'o', 3: 'o', 5: 'o', 15: 'i', 32: 'o' } : { 1: 'o', 3: 'o', 5: 'o', 24: 'o', 27: 'i' };
+    const recCal = Array.from({ length: 35 }, (_, i) => { const d = i + 1, day = d > 31 ? d - 31 : d, t = dueDays[d];
+      return { d: day, bg: t === 'o' ? INK : t === 'i' ? LIME : 'var(--soft,#f1f2f8)', fg: t === 'o' ? 'var(--inkfg,#d4f25a)' : t === 'i' ? '#0e0f0c' : MUT2, w: t ? '600' : '400' }; });
+
+    // reimbursements
+    const paid = s.paid;
+    const batch = v.isMember
+      ? { label: 'Owed to you', chip: 'Payroll 05/12', whole: '£148', pence: '.60', note: '3 approved claims will be added to your next payslip.', cta: '' }
+      : { label: paid ? 'Payroll run · 05/12/2026' : 'Next payroll run · 05/12/2026', chip: paid ? 'Marked as paid' : '6 days away', whole: paid ? '£0' : '£1,204', pence: paid ? '.00' : '.70', note: paid ? '£1,204.70 to 6 people was marked as paid just now.' : 'Approved out-of-pocket claims for 6 people, ready to export.', cta: paid ? 'Undo' : 'Mark as paid' };
+    const reimbStats = (v.isMember ? [['Paid this year', '£1,284.20', TXT, '14 claims'], ['Waiting for approval', '£186.40', TXT, '1 claim with Finance']]
+      : [['Paid this year', '£14,920.40', TXT, '11 payroll runs'], ['Waiting for approval', '£846.90', TXT, '7 out-of-pocket claims']]).map(([label, value, color, note]) => ({ label, value, color, note }));
+    const RT = { Ready: ['#eef8c8', '#4d5c12'], Paid: [SOFT, T2], Pending: ['#fff3d6', '#7a4f00'] };
+    const rr = v.isMember
+      ? [['TB', 'Train to Bristol', 'Approved 22/11 · Travel', '1 claim', 'Ready', '£64.10'], ['TE', 'Parking — client site', 'Approved 19/11 · Travel', '1 claim', 'Ready', '£22.00'], ['TE', 'Team lunch supplies', 'Approved 12/11 · Meals', '1 claim', 'Ready', '£62.50'], ['TE', 'Notebook & pens', 'Paid 05/11', '1 claim', 'Paid', '£12.40']]
+      : [['PS', 'Priya Shah', 'Marketing · priya@acre.co', '3 claims', 'Ready', '£412.20'], ['SK', 'Sara Kim', 'Marketing · sara@acre.co', '1 claim', 'Ready', '£399.00'], ['TE', 'Tom Ellis', 'Marketing · tom@acre.co', '3 claims', 'Ready', '£148.60'], ['LG', 'Leo Grant', 'Engineering · leo@acre.co', '1 claim', 'Ready', '£144.00'], ['RH', 'Rob Hale', 'Sales · rob@acre.co', '1 claim', 'Ready', '£62.40'], ['NA', 'Nia Adeyemi', 'Marketing · nia@acre.co', '1 claim', 'Ready', '£38.50']];
+    const reimbRows = rr.map(([initials, title, sub, claims, tag, amount]) => { const t = paid && !v.isMember ? 'Paid' : tag; return { initials, title, sub, claims, tag: t === 'Ready' ? 'Ready for payroll' : t, tagBg: RT[t][0], tagFg: RT[t][1], amount }; });
+    const batches = [['05/11/2026', '7 people', '£1,388.10'], ['05/10/2026', '5 people', '£902.45'], ['05/09/2026', '8 people', '£1,640.00']].map(([date, people, amount]) => ({ date, people, amount }));
+
+    // notifications
+    const NT = { budget: ['!', '#fff0eb', '#c2381a'], approval: ['✓', '#eef8c8', '#4d5c12'], bill: ['£', '#ecedff', '#3b3fa8'], income: ['+', '#eef8c8', '#4d5c12'], system: ['i', SOFT, T2] };
+    const nSrc = company
+      ? (v.isMember
+        ? [['Today', 'n1', 'approval', '"Taxi — Heathrow" was returned by Jordan: receipt required above £25.00', '09:12 · Approvals', true], ['Today', 'n2', 'approval', '"Client dinner — Hawksmoor" approved by Priya, now with Finance', '08:40 · Approvals', true], ['This week', 'n3', 'approval', '"Train to Bristol" approved — £64.10 will be paid on 05/12', 'Sun 22/11 · Approvals', false], ['Earlier', 'n4', 'system', 'You joined Acre & Co. as a Member', '02/11 · Workspace', false]]
+        : [['Today', 'n1', 'approval', '2 claims have waited more than 3 working days', '09:00 · Approval reminder', true], ['Today', 'n2', 'budget', 'Sales reached 80% of its £3,500.00 budget', '08:15 · Budget alert', true], ['Today', 'n3', 'approval', 'Priya Shah approved "Client dinner — Hawksmoor" (£186.40) — your turn', '07:58 · Approvals', true], ['This week', 'n4', 'bill', 'Office rent of £4,200.00 is due on 01/12', 'Fri 27/11 · Upcoming bill', false], ['This week', 'n5', 'system', 'Mia Cole was invited as a Member', 'Fri 27/11 · Members', false], ['Earlier', 'n6', 'system', 'Weekly summary sent to 4 admins', 'Mon 23/11 · Summary', false]])
+      : [['Today', 'n1', 'budget', 'Eating out is at 84% of its £250.00 budget', '09:00 · Budget alert', true], ['Today', 'n2', 'bill', 'Rent of £995.00 and council tax of £142.00 are due on 01/12', '08:00 · Upcoming bills', true], ['This week', 'n3', 'income', 'Income reached 90% of the £4,180.00 expected this month', 'Fri 27/11 · Income alert', true], ['This week', 'n4', 'budget', 'Subscriptions reached 80% of its £60.00 budget', 'Tue 24/11 · Budget alert', false], ['Earlier', 'n5', 'system', 'Your October summary is ready in Reports', '01/11 · Reports', false]];
+    const nfMap = { All: null, Budgets: ['budget', 'income'], Approvals: ['approval'], Bills: ['bill'] };
+    const nfKeys = company ? ['All', 'Approvals', 'Budgets', 'Bills'] : ['All', 'Budgets', 'Bills'];
+    const notifFilters = nfKeys.map(label => ({ label, bg: label === s.nf ? 'var(--card,#fff)' : 'transparent', fg: label === s.nf ? TXT : MUT, sh: label === s.nf ? '0 1px 2px rgba(14,15,12,.08)' : 'none', onClick: () => this.setState({ nf: label }) }));
+    const isUnread = (n) => n[5] && !s.readAll && !s.read[n[1]];
+    const unreadCount = nSrc.filter(isUnread).length;
+    const filt = nSrc.filter(n => !nfMap[s.nf] || nfMap[s.nf].includes(n[2]));
+    const notifGroups = ['Today', 'This week', 'Earlier'].map(label => ({ label, items: filt.filter(n => n[0] === label).map(n => { const u = isUnread(n), t = NT[n[2]];
+      return { title: n[3], meta: n[4], unread: u, weight: u ? '600' : '400', bg: u ? 'var(--soft,#f1f2f8)' : 'transparent', glyph: t[0], iconBg: t[1], iconFg: t[2], onClick: () => this.setState(st => ({ read: Object.assign({}, st.read, { [n[1]]: true }) })) }; }) })).filter(g => g.items.length);
+    const PR = [['inapp', 'In-app', 'The bell and this page'], ['email', 'Email', 'amara@okafor.co.uk'], ['digest', 'Weekly digest', 'Every Monday at 08:00'], ['push', 'Push on mobile', 'Requires the mobile app']];
+    const notifPrefs = PR.map(([k, label, sub]) => { const on = s.prefs[k]; return { label, sub, togBg: on ? INK : 'var(--line,#e4e4de)', togJ: on ? 'flex-end' : 'flex-start', knob: on ? 'var(--inkfg,#d4f25a)' : '#fff', toggle: () => this.setState(st => ({ prefs: Object.assign({}, st.prefs, { [k]: !st.prefs[k] }) })) }; });
+
+    return Object.assign({}, v, {
+      periods, hero, stats, months, line, pie,
+      av, auth, otp, resetSent: s.resetSent, resetForm: !s.resetSent,
+      wsList, wsOpen: s.wsOpen, toggleWs: () => this.setState(st => ({ wsOpen: !st.wsOpen })),
+      showReimbNav, recRules, recStats, recCal,
+      reimbTitle: v.isMember ? 'My reimbursements' : 'Reimbursements', reimbListTitle: v.isMember ? 'Approved claims' : 'Owed this run', reimbListSub: v.isMember ? 'Paid by payroll' : 'Out-of-pocket only',
+      batch, reimbStats, reimbRows, batches, markPaid: () => this.setState(st => ({ paid: !st.paid })),
+      notifFilters, notifGroups, notifEmpty: notifGroups.length === 0, notifPrefs, unreadCount, hasUnread: unreadCount > 0,
+      markAllRead: () => this.setState({ readAll: true }),
+      bellBg: page === 'notifications' ? INK : 'var(--card,#fff)', bellFg: page === 'notifications' ? 'var(--inkfg,#d4f25a)' : TXT,
+      R, mnav, moreItems, moreOpen: s.more && v.mobile, closeMore: () => this.setState({ more: false }),
+      th, themes, nav, go, pg, showMembers,
+      authed: s.authed, signedOut: !s.authed, railOn: v.desktop && s.authed,
+      signOut: () => this.setState({ authed: false, drawer: false, more: false, av: 'signin' }), signIn: () => this.setState({ authed: true, page: 'dashboard' }),
+      drawer: s.drawer, openDrawer: () => this.setState({ drawer: true }), closeDrawer: () => this.setState({ drawer: false }),
+      notStaff: !v.isStaff, notDemo: !v.demo, dangerOpacity: v.demo ? '.45' : '1',
+      pageTxTitle: v.isMember ? 'My expenses' : 'Transactions',
+      txGroups, txSummary, txFilters, budgetCards, bTotal, accountCards, catGroups, kpis, year, reportRows,
+      queueSel, cur, isFinance: company && (role === 'Finance' || role === 'Owner'), approveLabel: isLMr ? 'Approve → Finance' : 'Approve',
+      people, fullName, email,
+      draftDesc: v.isStaff ? 'Client coffee — Ozone' : company ? 'Figma — annual seat' : 'Dishoom — dinner with Sam',
+      draftCat: v.isStaff ? 'Meals' : company ? 'Software' : 'Eating out',
+      draftAcc: company ? 'Company card · last used' : 'Main account · last used',
+      receiptHint: company ? 'Required above £25.00 · JPG, PNG or PDF' : 'Optional · JPG, PNG or PDF',
+      primaryLabel: v.isStaff ? 'Submit for approval' : 'Save transaction', secondaryLabel: v.isStaff ? 'Save as draft' : 'Cancel',
+    });
+  }
+}
+</script>
+</body>
+</html>

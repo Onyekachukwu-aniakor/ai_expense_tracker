@@ -1,0 +1,2174 @@
+{
+  "info": {
+    "name": "Expense Tracker API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Pennywise (Expense Tracker) REST API.\n\nStart the server first: `npm run dev` in `server/` (http://localhost:8000/api).\n\nSign-in uses an httpOnly session cookie (`sid`). Postman stores it automatically after **Login** or **Demo › Start demo**, so the other requests just work.\n\nQuick start: run **Auth › Register → Verify email → Login**, then **Me › Get me** (saves `workspaceId`). Or run **Demo › Start demo** for a workspace with sample data.\n\nWithout RESEND_API_KEY the API returns email tokens in a `dev` field; the test scripts save them into `verifyToken` / `resetToken` for you.\n\nAll amounts are **integer pence** (1250 = £12.50)."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000/api"
+    },
+    {
+      "key": "email",
+      "value": "sam@example.com"
+    },
+    {
+      "key": "password",
+      "value": "Sup3rSecret!"
+    },
+    {
+      "key": "workspaceId",
+      "value": ""
+    },
+    {
+      "key": "accountId",
+      "value": ""
+    },
+    {
+      "key": "savingsAccountId",
+      "value": ""
+    },
+    {
+      "key": "expenseCategoryId",
+      "value": ""
+    },
+    {
+      "key": "incomeCategoryId",
+      "value": ""
+    },
+    {
+      "key": "categoryId",
+      "value": ""
+    },
+    {
+      "key": "transactionId",
+      "value": ""
+    },
+    {
+      "key": "budgetId",
+      "value": ""
+    },
+    {
+      "key": "verifyToken",
+      "value": ""
+    },
+    {
+      "key": "resetToken",
+      "value": ""
+    },
+    {
+      "key": "costCentreId",
+      "value": ""
+    },
+    {
+      "key": "memberId",
+      "value": ""
+    },
+    {
+      "key": "inviteToken",
+      "value": ""
+    },
+    {
+      "key": "approvalItemId",
+      "value": ""
+    },
+    {
+      "key": "ruleId",
+      "value": ""
+    },
+    {
+      "key": "uploadId",
+      "value": ""
+    },
+    {
+      "key": "cronSecret",
+      "value": "paste CRON_SECRET from server/.env"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health check",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code < 300) {",
+                  "  const j = pm.response.json();",
+                  "  const v = j.dev && j.dev.token;",
+                  "  if (v) pm.collectionVariables.set('verifyToken', v);",
+                  "}",
+                  "if (pm.response.code < 300) {",
+                  "  const j = pm.response.json();",
+                  "  const v = j.user && j.user.lastWorkspaceId;",
+                  "  if (v) pm.collectionVariables.set('workspaceId', v);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Sam\",\n  \"lastName\": \"Smith\",\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"accountType\": \"individual\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "accountType: \"individual\" or \"company\" (then companyName is required). Creates the user, a workspace with a \"Main account\" and default categories, and sends a verification email."
+          }
+        },
+        {
+          "name": "Verify email",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/verify-email",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{verifyToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Resend verification",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code < 300) {",
+                  "  const j = pm.response.json();",
+                  "  const v = j.dev && j.dev.token;",
+                  "  if (v) pm.collectionVariables.set('verifyToken', v);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/resend-verification",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code < 300) {",
+                  "  const j = pm.response.json();",
+                  "  const v = j.workspaces && j.workspaces[0] && j.workspaces[0].id;",
+                  "  if (v) pm.collectionVariables.set('workspaceId', v);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Sets the `sid` session cookie. Saves the first workspace id."
+          }
+        },
+        {
+          "name": "Forgot password",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code < 300) {",
+                  "  const j = pm.response.json();",
+                  "  const v = j.dev && j.dev.token;",
+                  "  if (v) pm.collectionVariables.set('resetToken', v);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/forgot-password",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Reset password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/reset-password",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{resetToken}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Signs out every device. Log in again afterwards."
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/auth/logout"
+          }
+        },
+        {
+          "name": "Logout all devices",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/auth/logout-all"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Demo",
+      "item": [
+        {
+          "name": "Start demo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code < 300) {",
+                  "  const j = pm.response.json();",
+                  "  const v = j.workspaces && j.workspaces[0] && j.workspaces[0].id;",
+                  "  if (v) pm.collectionVariables.set('workspaceId', v);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/demo/start",
+            "description": "Signs in as a fresh demo user with ~3 months of sample data. Deleted after 24 hours."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Me",
+      "item": [
+        {
+          "name": "Get me",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code < 300) {",
+                  "  const j = pm.response.json();",
+                  "  const v = j.workspaces && j.workspaces[0] && j.workspaces[0].id;",
+                  "  if (v) pm.collectionVariables.set('workspaceId', v);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/me"
+          }
+        },
+        {
+          "name": "Update profile",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/me",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Samuel\",\n  \"dateFormat\": \"DD/MM/YYYY\",\n  \"timezone\": \"Europe/London\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Change password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/me/password",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"{{password}}\",\n  \"newPassword\": \"N3w-Password!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete account",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/me",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Blocked (409) while you own a company workspace."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Workspaces",
+      "item": [
+        {
+          "name": "List my workspaces",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/workspaces"
+          }
+        },
+        {
+          "name": "Create workspace",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/workspaces",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Acme Ltd\",\n  \"type\": \"company\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get workspace",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}"
+          }
+        },
+        {
+          "name": "Update workspace settings",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"monthStartDay\": 1,\n  \"weekStartDay\": 1,\n  \"timezone\": \"Europe/London\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete workspace",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}",
+            "description": "Owner only. You cannot delete your only workspace."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Accounts",
+      "item": [
+        {
+          "name": "List accounts (with balances)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code < 300) {",
+                  "  const j = pm.response.json();",
+                  "  const v = j.accounts && j.accounts[0] && j.accounts[0].id;",
+                  "  if (v) pm.collectionVariables.set('accountId', v);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/accounts"
+          }
+        },
+        {
+          "name": "Create account",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code < 300) {",
+                  "  const j = pm.response.json();",
+                  "  const v = j.account && j.account.id;",
+                  "  if (v) pm.collectionVariables.set('savingsAccountId', v);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/accounts",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Savings\",\n  \"type\": \"savings\",\n  \"openingBalance\": 50000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get account",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/accounts/{{accountId}}"
+          }
+        },
+        {
+          "name": "Set opening balance",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/accounts/{{accountId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"openingBalance\": 150000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "\"Set your current balance\" in onboarding."
+          }
+        },
+        {
+          "name": "Archive account",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/accounts/{{savingsAccountId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"archived\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "List expense categories",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code < 300) {",
+                  "  const j = pm.response.json();",
+                  "  const v = j.categories && j.categories[0] && j.categories[0].id;",
+                  "  if (v) pm.collectionVariables.set('expenseCategoryId', v);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/categories?type=expense"
+          }
+        },
+        {
+          "name": "List income categories",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code < 300) {",
+                  "  const j = pm.response.json();",
+                  "  const v = j.categories && j.categories[0] && j.categories[0].id;",
+                  "  if (v) pm.collectionVariables.set('incomeCategoryId', v);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/categories?type=income"
+          }
+        },
+        {
+          "name": "Create category",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code < 300) {",
+                  "  const j = pm.response.json();",
+                  "  const v = j.category && j.category.id;",
+                  "  if (v) pm.collectionVariables.set('categoryId', v);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/categories",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Pets\",\n  \"type\": \"expense\",\n  \"color\": \"#f59e0b\",\n  \"icon\": \"paw-print\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Create subcategory",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/categories",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Vet\",\n  \"type\": \"expense\",\n  \"parentId\": \"{{categoryId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Rename category",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/categories/{{categoryId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Pets & Vet\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Archive category",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/categories/{{categoryId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"archived\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Transactions",
+      "item": [
+        {
+          "name": "Add income",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/transactions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"income\",\n  \"amount\": 250000,\n  \"date\": \"{{$isoTimestamp}}\",\n  \"categoryId\": \"{{incomeCategoryId}}\",\n  \"note\": \"Monthly salary\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Add expense",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code < 300) {",
+                  "  const j = pm.response.json();",
+                  "  const v = j.transaction && j.transaction.id;",
+                  "  if (v) pm.collectionVariables.set('transactionId', v);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/transactions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"expense\",\n  \"amount\": 4599,\n  \"date\": \"{{$isoTimestamp}}\",\n  \"categoryId\": \"{{expenseCategoryId}}\",\n  \"note\": \"Weekly shop\",\n  \"paymentMethod\": \"card\",\n  \"tags\": [\n    \"groceries\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "amount is pence. accountId is optional: defaults to your last-used account. The response lists any alerts triggered."
+          }
+        },
+        {
+          "name": "Transfer between accounts",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/transactions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"transfer\",\n  \"amount\": 20000,\n  \"date\": \"{{$isoTimestamp}}\",\n  \"accountId\": \"{{accountId}}\",\n  \"toAccountId\": \"{{savingsAccountId}}\",\n  \"note\": \"To savings\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Transfers don't count as income or expense."
+          }
+        },
+        {
+          "name": "List transactions",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/transactions?page=1&limit=20&sort=-date",
+            "description": "Filters: from, to (YYYY-MM-DD), type, categoryId, accountId, tag, minAmount, maxAmount (pence), search (note), sort (date | -date | amount | -amount), page, limit."
+          }
+        },
+        {
+          "name": "Search expenses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/transactions?type=expense&search=shop"
+          }
+        },
+        {
+          "name": "Get transaction",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/transactions/{{transactionId}}"
+          }
+        },
+        {
+          "name": "Edit transaction",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/transactions/{{transactionId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 5299,\n  \"note\": \"Weekly shop + snacks\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete transaction",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/transactions/{{transactionId}}",
+            "description": "Soft delete; use Restore to undo."
+          }
+        },
+        {
+          "name": "Restore (undo delete)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/transactions/{{transactionId}}/restore"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Budgets",
+      "item": [
+        {
+          "name": "Create overall monthly budget",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code < 300) {",
+                  "  const j = pm.response.json();",
+                  "  const v = j.budget && j.budget.id;",
+                  "  if (v) pm.collectionVariables.set('budgetId', v);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/budgets",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"period\": \"monthly\",\n  \"amount\": 200000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Create category budget",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/budgets",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoryId\": \"{{expenseCategoryId}}\",\n  \"period\": \"weekly\",\n  \"amount\": 8000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "List budgets (with progress)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/budgets"
+          }
+        },
+        {
+          "name": "Get budget",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/budgets/{{budgetId}}"
+          }
+        },
+        {
+          "name": "Update budget",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/budgets/{{budgetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 220000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete budget",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/budgets/{{budgetId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Dashboard (current month)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/dashboard"
+          }
+        },
+        {
+          "name": "Dashboard (custom range)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/dashboard?from=2026-09-01&to=2026-11-30"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "List notifications",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/notifications"
+          }
+        },
+        {
+          "name": "List unread",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/notifications?unread=true"
+          }
+        },
+        {
+          "name": "Mark all read",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/notifications/read",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"all\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Team (company)",
+      "item": [
+        {
+          "name": "List members + pending invites",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code < 300) {",
+                  "  const j = pm.response.json();",
+                  "  const v = j.members && j.members[1] && j.members[1].id;",
+                  "  if (v) pm.collectionVariables.set('memberId', v);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/members"
+          }
+        },
+        {
+          "name": "Create cost centre",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code < 300) {",
+                  "  const j = pm.response.json();",
+                  "  const v = j.costCentre && j.costCentre.id;",
+                  "  if (v) pm.collectionVariables.set('costCentreId', v);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/cost-centres",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Marketing\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "List cost centres",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/cost-centres"
+          }
+        },
+        {
+          "name": "Rename / archive cost centre",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/cost-centres/{{costCentreId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Marketing & PR\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Invite someone",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code < 300) {",
+                  "  const j = pm.response.json();",
+                  "  const v = j.dev && j.dev.token;",
+                  "  if (v) pm.collectionVariables.set('inviteToken', v);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/invites",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"new.person@example.com\",\n  \"role\": \"member\",\n  \"defaultCostCentreId\": \"{{costCentreId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "role: admin | finance | member | auditor. Optional lineManagerId (a userId). In dev the link token comes back in `dev.token`."
+          }
+        },
+        {
+          "name": "Preview invite (public)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/invites/{{inviteToken}}"
+          }
+        },
+        {
+          "name": "Accept invite (signed in as the invited email)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/invites/{{inviteToken}}/accept"
+          }
+        },
+        {
+          "name": "Update member",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/members/{{memberId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"finance\",\n  \"lineManagerId\": null,\n  \"defaultCostCentreId\": \"{{costCentreId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Remove member",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/members/{{memberId}}",
+            "description": "Their pending approvals move to their own line manager, or to Finance."
+          }
+        }
+      ],
+      "description": "Owner/Admin manage; Finance and Auditors can list. Use a company workspace (register with accountType \"company\" or Workspaces › Create)."
+    },
+    {
+      "name": "Approvals (company)",
+      "item": [
+        {
+          "name": "Save expense as draft",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code < 300) {",
+                  "  const j = pm.response.json();",
+                  "  const v = j.transaction && j.transaction.id;",
+                  "  if (v) pm.collectionVariables.set('approvalItemId', v);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/transactions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"expense\",\n  \"amount\": 3850,\n  \"date\": \"{{$isoTimestamp}}\",\n  \"categoryId\": \"{{expenseCategoryId}}\",\n  \"note\": \"Taxi — Heathrow\",\n  \"paidBy\": \"personal\",\n  \"submit\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Submit for approval",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/transactions/{{approvalItemId}}/submit",
+            "description": "Goes to the line manager, or straight to Finance if there is none."
+          }
+        },
+        {
+          "name": "Withdraw to draft",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/transactions/{{approvalItemId}}/withdraw"
+          }
+        },
+        {
+          "name": "Approvals inbox",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/approvals",
+            "description": "Items you can act on, with step, waitingDays, needsAccount and budgetImpact."
+          }
+        },
+        {
+          "name": "Approve",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/approvals/{{approvalItemId}}/approve",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountId\": \"{{accountId}}\",\n  \"comment\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "accountId is required at the Finance step for Company-paid expenses."
+          }
+        },
+        {
+          "name": "Return for changes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/approvals/{{approvalItemId}}/return",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"comment\": \"Please attach the receipt\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Reject",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/approvals/{{approvalItemId}}/reject",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"comment\": \"Not a business expense\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Bulk approve",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/approvals/bulk-approve",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ids\": [\n    \"{{approvalItemId}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Timeline",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/transactions/{{approvalItemId}}/timeline"
+          }
+        },
+        {
+          "name": "Pending expenses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/transactions?status=pending"
+          }
+        }
+      ],
+      "description": "Sign in as different users (submitter, line manager, Finance) to walk an expense through. Nobody can approve their own."
+    },
+    {
+      "name": "Reimbursements (company)",
+      "item": [
+        {
+          "name": "Outstanding",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/reimbursements?status=outstanding"
+          }
+        },
+        {
+          "name": "Mark reimbursed",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/reimbursements/mark",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ids\": [\n    \"{{approvalItemId}}\"\n  ],\n  \"reimbursed\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Already reimbursed",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/reimbursements?status=reimbursed"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Recurring",
+      "item": [
+        {
+          "name": "List rules + upcoming",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code < 300) {",
+                  "  const j = pm.response.json();",
+                  "  const v = j.rules && j.rules[0] && j.rules[0].id;",
+                  "  if (v) pm.collectionVariables.set('ruleId', v);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/recurring"
+          }
+        },
+        {
+          "name": "Create monthly bill",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code < 300) {",
+                  "  const j = pm.response.json();",
+                  "  const v = j.rule && j.rule.id;",
+                  "  if (v) pm.collectionVariables.set('ruleId', v);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/recurring",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"expense\",\n  \"amount\": 99500,\n  \"frequency\": \"monthly\",\n  \"startDate\": \"2026-12-01\",\n  \"categoryId\": \"{{expenseCategoryId}}\",\n  \"note\": \"Rent\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "A past startDate posts the missed occurrences straight away. Optional: interval, endDate, maxOccurrences, accountId."
+          }
+        },
+        {
+          "name": "Edit",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/recurring/{{ruleId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 102500\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Company: changing amount/category of an approved rule sends it back for approval."
+          }
+        },
+        {
+          "name": "Pause / resume",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/recurring/{{ruleId}}/pause",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paused\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Skip next occurrence",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/recurring/{{ruleId}}/skip"
+          }
+        },
+        {
+          "name": "Stop series",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/recurring/{{ruleId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reports & export",
+      "item": [
+        {
+          "name": "Monthly summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/reports/summary?period=monthly"
+          }
+        },
+        {
+          "name": "Yearly summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/reports/summary?period=yearly&ref=2026-06-01"
+          }
+        },
+        {
+          "name": "Approvals report (company)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/reports/approvals?from=2026-11-01&to=2026-11-30"
+          }
+        },
+        {
+          "name": "Reimbursements report (company)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/reports/reimbursements?status=all"
+          }
+        },
+        {
+          "name": "Export transactions CSV",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/export/transactions.csv?from=2026-11-01&to=2026-11-30",
+            "description": "Same filters as the transaction list."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Import CSV",
+      "item": [
+        {
+          "name": "Preview",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/import/preview",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rows\": [\n    {\n      \"date\": \"01/11/2026\",\n      \"description\": \"TESCO STORES\",\n      \"amount\": \"-45.20\",\n      \"category\": \"Food & Groceries\"\n    },\n    {\n      \"date\": \"2026-11-02\",\n      \"description\": \"SALARY\",\n      \"amount\": \"2500.00\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "The app parses the CSV in the browser and sends mapped rows. Negative = expense. Duplicates are flagged."
+          }
+        },
+        {
+          "name": "Commit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/import/commit",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rows\": [\n    {\n      \"date\": \"01/11/2026\",\n      \"description\": \"TESCO STORES\",\n      \"amount\": \"-45.20\",\n      \"category\": \"Food & Groceries\"\n    },\n    {\n      \"date\": \"2026-11-02\",\n      \"description\": \"SALARY\",\n      \"amount\": \"2500.00\"\n    }\n  ],\n  \"skipDuplicates\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Receipts & files",
+      "item": [
+        {
+          "name": "Get upload signature",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/uploads/signature",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"receipt\",\n  \"workspaceId\": \"{{workspaceId}}\",\n  \"contentType\": \"image/png\",\n  \"bytes\": 120000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Cloudinary configured: returns signed fields to POST the file straight to Cloudinary, then call Confirm. Otherwise { provider: \"local\" }: send the file to \"Upload file (local)\"."
+          }
+        },
+        {
+          "name": "Upload file (local)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code < 300) {",
+                  "  const j = pm.response.json();",
+                  "  const v = j.upload && j.upload.id;",
+                  "  if (v) pm.collectionVariables.set('uploadId', v);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "image/png"
+              }
+            ],
+            "url": "{{baseUrl}}/uploads?kind=receipt&workspaceId={{workspaceId}}",
+            "description": "Body → binary → choose a photo/PDF; set the Content-Type header to its type (image/png, image/jpeg, application/pdf). kind: receipt | logo | avatar. Max 4 MB."
+          }
+        },
+        {
+          "name": "Confirm Cloudinary upload",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/uploads/confirm",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"receipt\",\n  \"workspaceId\": \"{{workspaceId}}\",\n  \"publicId\": \"expense-tracker/<workspaceId>/receipts/<id>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "View URLs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/uploads/{{uploadId}}"
+          }
+        },
+        {
+          "name": "Attach receipt to an expense",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/transactions/{{transactionId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"receipt\": {\n    \"uploadId\": \"{{uploadId}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "description": "Company expenses over the receipt limit (default £25) need a receipt before they can be submitted."
+    },
+    {
+      "name": "Reversals, ownership & audit (company)",
+      "item": [
+        {
+          "name": "Reverse an approved expense",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/transactions/{{approvalItemId}}/reverse",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Duplicate claim\",\n  \"amount\": 1000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Finance/Admin/Owner. Omit amount to reverse what is left."
+          }
+        },
+        {
+          "name": "Request ownership transfer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/transfer-ownership",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"<member userId>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Accept ownership (new owner)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/transfer-ownership/accept"
+          }
+        },
+        {
+          "name": "Cancel / decline transfer",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/transfer-ownership"
+          }
+        },
+        {
+          "name": "Audit log",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/w/{{workspaceId}}/audit-log?limit=50",
+            "description": "Owner, Admin, Auditor. Filter with entity=transaction|member|budget|account|category|workspace|invite|costCentre|recurring; page with before=<createdAt>."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Profile & preferences",
+      "item": [
+        {
+          "name": "Notification preferences",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/me",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notificationPrefs\": {\n    \"weekly_summary\": {\n      \"email\": true\n    },\n    \"large_expense\": {\n      \"inApp\": true,\n      \"email\": true,\n      \"threshold\": 50000\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Keys: budget_alerts, income_alerts, approval_requests, approval_outcomes, approval_reminders, reimbursed, upcoming_bills, recurring_posted, large_expense, weekly_summary, member_joined."
+          }
+        },
+        {
+          "name": "Set profile photo",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/me",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"avatarUploadId\": \"{{uploadId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Finish onboarding",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/me",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"onboarded\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Workspace accent + logo",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/w/{{workspaceId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accentColor\": \"violet\",\n  \"logoUploadId\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Switch demo role",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/demo/switch-role",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"line_manager\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Demo only: member | line_manager | finance."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cron",
+      "item": [
+        {
+          "name": "Run daily job",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-cron-secret",
+                "value": "{{cronSecret}}"
+              }
+            ],
+            "url": "{{baseUrl}}/cron/daily?weekly=1",
+            "description": "Set the cronSecret collection variable to CRON_SECRET from server/.env."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "expense-tracker",
+  "private": true,
+  "type": "module",
+  "description": "Vercel project root: client/ is the React app, api/index.js serves the Express API from server/.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "build": "npm run build --prefix client"
+  }
+}
