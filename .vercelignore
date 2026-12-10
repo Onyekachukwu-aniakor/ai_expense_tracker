@@ -1,0 +1,20 @@
+# Never upload secrets — Vercel gets them from Project → Settings → Environment Variables.
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Installed and built by Vercel itself
+node_modules
+**/node_modules
+client/dist
+
+# Not needed in production
+.github
+client/e2e
+client/test-results
+client/playwright-report
+server/test
+server/postman
+**/*.test.js
+**/*.test.jsx

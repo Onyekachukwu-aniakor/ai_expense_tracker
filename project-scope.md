@@ -654,11 +654,12 @@ export async function connectDB() {
 - ✅ Budget rollover (and daily budgets)
 - ✅ Settings: profile photo, timezone, notification preferences, delete account, delete workspace, company logo, accent colour · onboarding page · 403 page
 - ✅ Deployment setup: `vercel.json` (with the daily cron), `api/index.js`, `DEPLOY.md`
+- ✅ Transactions filters (date range, amount range, account, tag, cost centre, submitter, only mine) and the dashboard custom date range
+- ✅ Automated tests (Vitest, Supertest, Playwright) and GitHub Actions CI
 
 ### Out of scope
 - Currencies other than GBP
 - Paying out employee reimbursements (the app records approval and the "Reimbursed" date only)
-- CI/CD pipeline (GitHub Actions) — to be set up when the GitHub repository is created
 - Approval delegation (e.g. while a manager is on holiday) — possible later addition
 - Automatic bank syncing (open-banking APIs)
 - Investment and crypto tracking

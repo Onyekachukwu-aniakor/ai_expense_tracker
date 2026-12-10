@@ -1,5 +1,5 @@
 // Starts one in-memory MongoDB for the whole test run and shares its URI with the test files.
-import { MongoMemoryServer } from 'mongodb-memory-server';
+import { MongoMemoryServer } from 'mongodb-memory-server-core';
 
 let mongo;
 

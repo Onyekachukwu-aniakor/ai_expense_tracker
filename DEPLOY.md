@@ -1,5 +1,9 @@
 # Deploying to Vercel
 
+**Live:** https://ai-expense-tracker-mu-pied.vercel.app (Vercel project `ai-expense-tracker`, deployed 29/11/2026 with `vercel deploy --prod`).
+
+Redeploy from this folder with `vercel deploy --prod`, or connect the GitHub repo in Vercel (Project → Settings → Git) for automatic deploys on push.
+
 One Vercel project serves both halves from this folder:
 
 - `client/` → built with Vite into `client/dist` and served at `/`
@@ -22,7 +26,7 @@ Create the GitHub repository, push this folder, then in Vercel choose **Add New 
 | `MAIL_FROM` | e.g. `Expense_Tracker <noreply@yourdomain.com>` once the domain is verified in Resend |
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | From cloudinary.com → Settings → API Keys. Without them, receipts are stored in MongoDB (4 MB max each) |
 
-`NODE_ENV` is set to `production` by Vercel automatically, which turns on secure cookies and turns off the `dev` tokens.
+`NODE_ENV=production` is also set as a variable: it turns on secure cookies and turns off the `dev` tokens. Because npm then skips dev dependencies, `vercel.json` installs the client with `--include=dev` (Vite and the other build tools are dev dependencies).
 
 ## 3. MongoDB Atlas
 

@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-Expense Tracker web app (shown to users as "Expense_Tracker") for individuals and companies (UK, GBP only). The **backend API is in `server/`** and the **React client in `client/`**; there is no linter or automated test suite, and the folder is not a git repository. `project-scope.md` is the source of truth for features, business rules, roles, the data model (§14), API endpoints (§15), pages and routes (§13) and the build phases (§19). Read the relevant section before implementing a feature. If code and scope disagree, ask rather than guess. Section 20 lists the confirmed decisions.
+Expense Tracker web app (shown to users as "Expense_Tracker") for individuals and companies (UK, GBP only). The **backend API is in `server/`** and the **React client in `client/`**; there is no linter; the folder is a git repo (GitHub: Onyekachukwu-aniakor/ai_expense_tracker, branch main) with automated tests and CI (see Testing). `project-scope.md` is the source of truth for features, business rules, roles, the data model (§14), API endpoints (§15), pages and routes (§13) and the build phases (§19). Read the relevant section before implementing a feature. If code and scope disagree, ask rather than guess. Section 20 lists the confirmed decisions.
 
-Built so far (§19 has the detail): Phases 1–3 essentially complete: auth, workspaces, accounts, categories, transactions, budgets (daily–yearly, rollover), dashboard, alerts, recurring + upcoming bills, receipts, CSV export/import, reports, email + in-app notifications with per-channel preferences and the Monday weekly summary, PWA, company members/roles/invites/line managers/cost centres, two-step approvals, reimbursements, Finance reversal entries, ownership transfer, audit log, the company demo with the role switcher, onboarding and a 403 page. Vercel config (`vercel.json`, `api/index.js`, see `DEPLOY.md`) is in place. **Not built:** @react-pdf export (reports use the browser's Print → PDF) and React Email templates (emails are plain HTML). **Cloudinary is active** (keys in `server/.env`; files are private, signed URLs). **Not activated:** Resend (`RESEND_API_KEY`), so emails print to the terminal. Every record is workspace-scoped.
+Built so far (§19 has the detail): Phases 1–3 essentially complete: auth, workspaces, accounts, categories, transactions, budgets (daily–yearly, rollover), dashboard, alerts, recurring + upcoming bills, receipts, CSV export/import, reports, email + in-app notifications with per-channel preferences and the Monday weekly summary, PWA, company members/roles/invites/line managers/cost centres, two-step approvals, reimbursements, Finance reversal entries, ownership transfer, audit log, the company demo with the role switcher, onboarding and a 403 page. **Deployed:** https://ai-expense-tracker-mu-pied.vercel.app (Vercel project `ai-expense-tracker`; `vercel.json`, `api/index.js`, `.vercelignore`, see `DEPLOY.md`). Production uses the same Atlas database as local dev unless `MONGODB_URI` is changed in Vercel. **Not built:** @react-pdf export (reports use the browser's Print → PDF) and React Email templates (emails are plain HTML). **Cloudinary is active** (keys in `server/.env`; files are private, signed URLs). **Not activated:** Resend (`RESEND_API_KEY`), so emails print to the terminal. Every record is workspace-scoped.
 
 ## Server (`server/`)
 
@@ -76,6 +76,19 @@ The look follows the design export in `client/Pennywise App.dc.html` (with `supp
 - Manual browser check: playwright-core scripts driving the installed Edge (`channel: 'msedge'`). One covers the individual flow (register → verify → login → transactions → budgets → demo). Another covers the company flow with four users in separate contexts (submit → line manager → Finance → reimburse, recurring, reports, CSV export/import, team/invites, accepting an invite). Point the API at a throwaway `…_smoketest` database for such runs, never the real one, and run it **without** `--watch`: OneDrive syncing can restart a watched server mid-test.
 
 For reference only: the sibling project `../HR EMPLOYEE MANAGEMENT` uses the same hosting model (one Vercel project: React app at `/`, Express at `/api` through `api/index.js` re-exporting the app, `vercel.json` rewrites + cron). It differs in stack (JavaScript, Postgres/Drizzle, native fetch), so don't copy its code or conventions without checking this scope.
+
+## Testing
+
+```
+npm test             # (repo root) server API tests + client unit tests
+npm run test:e2e     # Playwright end-to-end (starts its own API :8101 + Vite :5175)
+```
+
+- **Server** (`server/test/`, Vitest + Supertest): `globalSetup.js` starts an in-memory MongoDB (`mongodb-memory-server-core`), and `setup.js` sets env vars and refuses any non-local DB. `server/.env` is **never** loaded, so tests can't hit Atlas, Resend or Cloudinary. Helpers are in `test/helpers.js` (`signUp`, `join`, `uploadReceipt`). Files run one at a time, and rate limits are cleared before each test.
+- **Client** (`client/src/**/*.test.{js,jsx}`, Vitest + Testing Library + jsdom). `client/vitest.config.js` uses esbuild's automatic JSX, because the Vite React plugin targets Vite 8, not Vitest 3.
+- **E2E** (`client/e2e/*.spec.js`, `client/playwright.config.js`): `server/scripts/e2e-server.js` runs the API on an in-memory DB. Locally it uses installed Edge (`PW_CHANNEL` to change); in CI, bundled Chromium. It never reuses existing servers.
+- **CI**: `.github/workflows/ci.yml` runs on push to main and on PRs. Jobs: API tests, then client tests + build, then e2e (uploads the Playwright report on failure). No secrets are needed. Vercel installs the server with `--omit=dev`, so test tools never reach production.
+- Dates in period tests: London midnight is 23:00 UTC in summer; compare with luxon in `Europe/London`, not `toISOString()`.
 
 ## Stack (scope §17)
 
